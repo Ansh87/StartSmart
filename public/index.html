@@ -2,184 +2,328 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="theme-color" content="#0a0e1a"/>
   <title>StartSmart — Teen Financial Literacy</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
   <style>
-    :root{--bg:#0a0e1a;--surface:#111827;--card:#1a2235;--border:#1e2d45;--accent:#00d4aa;--accent2:#6c63ff;--accent3:#f59e0b;--text:#e2e8f0;--muted:#64748b;--danger:#ef4444;--success:#10b981;}
-    *{margin:0;padding:0;box-sizing:border-box;}
-    html{scroll-behavior:smooth;}
-    body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;}
-    nav{position:sticky;top:0;z-index:100;background:rgba(10,14,26,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;}
-    .logo{font-size:1.4rem;font-weight:800;color:var(--accent);letter-spacing:-0.5px;}
+    :root{
+      --bg:#0a0e1a;--surface:#111827;--card:#1a2235;--border:#1e2d45;
+      --accent:#00d4aa;--accent2:#6c63ff;--accent3:#f59e0b;
+      --text:#e2e8f0;--muted:#64748b;--danger:#ef4444;--success:#10b981;
+      --radius:14px;--touch:48px;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+    html{scroll-behavior:smooth;font-size:16px;}
+    body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;overflow-x:hidden;}
+
+    /* ── NAV ── */
+    nav{
+      position:sticky;top:0;z-index:200;
+      background:rgba(10,14,26,0.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--border);
+      padding:0 1.25rem;height:60px;
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .logo{font-size:1.25rem;font-weight:800;color:var(--accent);letter-spacing:-.5px;white-space:nowrap;}
     .logo span{color:var(--text);}
-    .nav-links{display:flex;gap:.25rem;}
-    .nav-links a{color:var(--muted);text-decoration:none;font-size:.875rem;font-weight:500;padding:.5rem .9rem;border-radius:8px;transition:all .2s;}
+    .nav-links{display:flex;gap:.15rem;}
+    .nav-links a{color:var(--muted);text-decoration:none;font-size:.85rem;font-weight:500;padding:.5rem .8rem;border-radius:8px;transition:all .2s;white-space:nowrap;}
     .nav-links a:hover{color:var(--accent);background:rgba(0,212,170,.08);}
-    .nav-cta{background:var(--accent);color:#0a0e1a;font-weight:700;padding:.5rem 1.2rem;border-radius:8px;text-decoration:none;font-size:.875rem;}
-    .hero{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(0,212,170,.12) 0%,transparent 70%);position:relative;overflow:hidden;}
-    .hero-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(0,212,170,.1);border:1px solid rgba(0,212,170,.25);color:var(--accent);padding:.35rem 1rem;border-radius:99px;font-size:.8rem;font-weight:600;margin-bottom:1.5rem;}
-    .hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;line-height:1.05;letter-spacing:-2px;margin-bottom:1.25rem;}
-    .hero h1 .highlight{background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-    .hero p{font-size:1.15rem;color:var(--muted);max-width:540px;line-height:1.7;margin-bottom:2.5rem;}
-    .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
-    .btn-primary{background:var(--accent);color:#0a0e1a;font-weight:700;padding:.85rem 2rem;border-radius:10px;text-decoration:none;font-size:1rem;transition:all .2s;border:none;cursor:pointer;}
-    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,212,170,.35);}
-    .btn-outline{background:transparent;color:var(--text);font-weight:600;padding:.85rem 2rem;border-radius:10px;text-decoration:none;font-size:1rem;border:1px solid var(--border);transition:all .2s;cursor:pointer;}
-    .btn-outline:hover{border-color:var(--accent);color:var(--accent);}
-    .hero-stats{display:flex;gap:3rem;margin-top:4rem;flex-wrap:wrap;justify-content:center;}
+    .nav-cta{background:var(--accent);color:#0a0e1a;font-weight:700;padding:.45rem 1rem;border-radius:8px;text-decoration:none;font-size:.85rem;white-space:nowrap;}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.5rem;border:none;background:none;border-radius:8px;}
+    .hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s;}
+    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .hamburger.open span:nth-child(2){opacity:0;}
+    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    .mobile-menu{
+      display:none;position:fixed;top:60px;left:0;right:0;z-index:199;
+      background:rgba(10,14,26,0.98);backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--border);padding:1rem 1.25rem 1.5rem;
+      flex-direction:column;gap:.5rem;
+    }
+    .mobile-menu.open{display:flex;}
+    .mobile-menu a{color:var(--text);text-decoration:none;font-size:1rem;font-weight:600;padding:.85rem 1rem;border-radius:10px;background:var(--card);border:1px solid var(--border);}
+    .mobile-menu a:active{background:rgba(0,212,170,.1);}
+    .mobile-menu .m-cta{background:var(--accent);color:#0a0e1a;border-color:transparent;text-align:center;}
+
+    /* ── HERO ── */
+    .hero{
+      min-height:85vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      text-align:center;padding:3rem 1.25rem 4rem;
+      background:radial-gradient(ellipse 90% 60% at 50% -10%,rgba(0,212,170,.12) 0%,transparent 70%);
+    }
+    .hero-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(0,212,170,.1);border:1px solid rgba(0,212,170,.25);color:var(--accent);padding:.35rem 1rem;border-radius:99px;font-size:.75rem;font-weight:600;margin-bottom:1.25rem;}
+    .hero h1{font-size:clamp(2rem,8vw,4.5rem);font-weight:900;line-height:1.05;letter-spacing:-2px;margin-bottom:1rem;}
+    .hero h1 .highlight{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .hero p{font-size:clamp(.95rem,3vw,1.15rem);color:var(--muted);max-width:520px;line-height:1.7;margin-bottom:2rem;}
+    .hero-btns{display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center;width:100%;}
+    .hero-btns a{flex:1;min-width:140px;max-width:200px;text-align:center;}
+    .btn-primary{display:block;background:var(--accent);color:#0a0e1a;font-weight:700;padding:.9rem 1.5rem;border-radius:12px;text-decoration:none;font-size:1rem;border:none;cursor:pointer;min-height:var(--touch);}
+    .btn-outline{display:block;background:transparent;color:var(--text);font-weight:600;padding:.9rem 1.5rem;border-radius:12px;text-decoration:none;font-size:1rem;border:1px solid var(--border);cursor:pointer;min-height:var(--touch);}
+    .hero-stats{display:flex;gap:2rem;margin-top:3rem;flex-wrap:wrap;justify-content:center;}
     .stat{text-align:center;}
-    .stat-num{font-size:2rem;font-weight:800;color:var(--accent);}
-    .stat-label{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
-    section{padding:5rem 2rem;max-width:1200px;margin:0 auto;}
-    .section-header{text-align:center;margin-bottom:3rem;}
-    .section-tag{display:inline-block;background:rgba(108,99,255,.12);border:1px solid rgba(108,99,255,.25);color:var(--accent2);padding:.25rem .85rem;border-radius:99px;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem;}
-    .section-header h2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-1px;margin-bottom:.75rem;}
-    .section-header p{color:var(--muted);font-size:1rem;max-width:520px;margin:0 auto;line-height:1.7;}
-    .topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem;}
-    .topic-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.75rem;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;}
+    .stat-num{font-size:1.8rem;font-weight:800;color:var(--accent);}
+    .stat-label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+
+    /* ── SECTION ── */
+    section{padding:3.5rem 1.25rem;max-width:1200px;margin:0 auto;}
+    .section-header{text-align:center;margin-bottom:2.5rem;}
+    .section-tag{display:inline-block;background:rgba(108,99,255,.12);border:1px solid rgba(108,99,255,.25);color:var(--accent2);padding:.25rem .85rem;border-radius:99px;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem;}
+    .section-header h2{font-size:clamp(1.6rem,4vw,2.8rem);font-weight:800;letter-spacing:-1px;margin-bottom:.6rem;}
+    .section-header p{color:var(--muted);font-size:.95rem;max-width:500px;margin:0 auto;line-height:1.7;}
+
+    /* ── TOPICS GRID ── */
+    .topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;}
+    .topic-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;-webkit-user-select:none;user-select:none;}
     .topic-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform .3s;}
-    .topic-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 12px 40px rgba(0,0,0,.4);}
-    .topic-card:hover::before{transform:scaleX(1);}
-    .topic-icon{font-size:2.25rem;margin-bottom:1rem;}
-    .topic-card h3{font-size:1.05rem;font-weight:700;margin-bottom:.4rem;}
-    .topic-card p{color:var(--muted);font-size:.85rem;line-height:1.6;margin-bottom:1rem;}
-    .topic-badge{display:inline-block;padding:.2rem .6rem;border-radius:6px;font-size:.7rem;font-weight:600;}
+    .topic-card:hover::before,.topic-card:active::before{transform:scaleX(1);}
+    .topic-card:hover{transform:translateY(-3px);border-color:var(--accent);}
+    .topic-card:active{transform:scale(.98);}
+    .topic-icon{font-size:2rem;margin-bottom:.85rem;}
+    .topic-card h3{font-size:1rem;font-weight:700;margin-bottom:.35rem;}
+    .topic-card p{color:var(--muted);font-size:.82rem;line-height:1.55;margin-bottom:.85rem;}
+    .topic-badge{display:inline-block;padding:.2rem .6rem;border-radius:6px;font-size:.68rem;font-weight:600;}
     .badge-green{background:rgba(16,185,129,.15);color:var(--success);}
     .badge-yellow{background:rgba(245,158,11,.15);color:var(--accent3);}
     .badge-red{background:rgba(239,68,68,.15);color:var(--danger);}
     .badge-purple{background:rgba(108,99,255,.15);color:var(--accent2);}
+
+    /* ── MODULES ── */
     .module{display:none;}
     .module.active{display:block;}
-    .module-header{display:flex;align-items:center;gap:1rem;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);}
-    .back-btn{background:var(--card);border:1px solid var(--border);color:var(--text);padding:.5rem 1rem;border-radius:8px;cursor:pointer;font-size:.875rem;transition:all .2s;}
+    .module-header{display:flex;align-items:center;gap:.85rem;margin-bottom:1.75rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+    .back-btn{background:var(--card);border:1px solid var(--border);color:var(--text);padding:.55rem 1.1rem;border-radius:10px;cursor:pointer;font-size:.85rem;font-weight:600;min-height:var(--touch);white-space:nowrap;transition:all .2s;}
     .back-btn:hover{border-color:var(--accent);color:var(--accent);}
-    .module-header h2{font-size:1.8rem;font-weight:800;}
-    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
-    @media(max-width:768px){.two-col{grid-template-columns:1fr;}}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;}
-    .card h3{font-size:1rem;font-weight:700;margin-bottom:1rem;color:var(--accent);}
-    .chart-wrap{position:relative;height:240px;}
-    .bar-track{background:var(--border);border-radius:99px;height:10px;overflow:hidden;}
+    .module-header h2{font-size:clamp(1.3rem,4vw,1.8rem);font-weight:800;}
+
+    /* ── CARD & LAYOUT ── */
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;}
+    .card h3{font-size:.95rem;font-weight:700;margin-bottom:.9rem;color:var(--accent);}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+    .three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
+    .chart-wrap{position:relative;height:220px;}
+    .bar-track{background:var(--border);border-radius:99px;height:8px;overflow:hidden;}
     .bar-fill{height:100%;border-radius:99px;transition:width .6s ease;}
     .fill-green{background:linear-gradient(90deg,var(--accent),#00ff88);}
     .fill-purple{background:linear-gradient(90deg,var(--accent2),#a78bfa);}
     .fill-yellow{background:linear-gradient(90deg,var(--accent3),#fcd34d);}
     .fill-red{background:linear-gradient(90deg,var(--danger),#fca5a5);}
-    .rule-bar{margin-bottom:1rem;}
-    .rule-label{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:.4rem;}
+    .rule-bar{margin-bottom:.9rem;}
+    .rule-label{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.4rem;}
     .rule-label span:last-child{color:var(--accent);font-weight:600;}
-    .fin-input label{display:block;font-size:.8rem;color:var(--muted);font-weight:500;margin-bottom:.4rem;}
-    .fin-input input,.fin-input select{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:.65rem .9rem;font-size:.9rem;width:100%;transition:border-color .2s;margin-bottom:.75rem;}
+
+    /* ── INPUTS ── */
+    .fin-input label{display:block;font-size:.78rem;color:var(--muted);font-weight:500;margin-bottom:.35rem;}
+    .fin-input input,.fin-input select{
+      background:var(--surface);border:1px solid var(--border);border-radius:10px;
+      color:var(--text);padding:.75rem 1rem;font-size:1rem;width:100%;
+      min-height:var(--touch);transition:border-color .2s;margin-bottom:.75rem;
+      -webkit-appearance:none;appearance:none;
+    }
     .fin-input input:focus,.fin-input select:focus{outline:none;border-color:var(--accent);}
-    .result-box{background:linear-gradient(135deg,rgba(0,212,170,.08),rgba(108,99,255,.08));border:1px solid var(--border);border-radius:12px;padding:1.25rem;text-align:center;margin-top:1rem;}
-    .result-box .big{font-size:2rem;font-weight:900;color:var(--accent);}
-    .result-box .sub{font-size:.8rem;color:var(--muted);margin-top:.25rem;}
-    .info-box{background:rgba(0,212,170,.07);border:1px solid rgba(0,212,170,.2);border-radius:10px;padding:.9rem;font-size:.8rem;color:var(--muted);line-height:1.6;margin-top:1rem;}
-    .warn-box{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);border-radius:10px;padding:.9rem;font-size:.8rem;color:var(--muted);line-height:1.6;margin-top:1rem;}
-    .tip-item{display:flex;align-items:flex-start;gap:.75rem;background:var(--surface);border-radius:10px;padding:.9rem;margin-bottom:.75rem;}
-    .tip-icon{font-size:1.1rem;flex-shrink:0;}
-    .tip-text{font-size:.82rem;color:var(--muted);line-height:1.5;}
-    .tip-text strong{color:var(--text);display:block;margin-bottom:.15rem;font-size:.85rem;}
-    .slider-group{margin-bottom:1.25rem;}
-    .slider-group label{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:.5rem;}
+    .fin-input select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;}
+
+    .result-box{background:linear-gradient(135deg,rgba(0,212,170,.08),rgba(108,99,255,.08));border:1px solid var(--border);border-radius:12px;padding:1.25rem;text-align:center;margin-top:.75rem;}
+    .result-box .big{font-size:clamp(1.6rem,5vw,2rem);font-weight:900;color:var(--accent);}
+    .result-box .sub{font-size:.78rem;color:var(--muted);margin-top:.2rem;}
+    .info-box{background:rgba(0,212,170,.07);border:1px solid rgba(0,212,170,.2);border-radius:10px;padding:.85rem;font-size:.78rem;color:var(--muted);line-height:1.6;margin-top:.85rem;}
+    .warn-box{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);border-radius:10px;padding:.85rem;font-size:.78rem;color:var(--muted);line-height:1.6;margin-top:.85rem;}
+    .tip-item{display:flex;align-items:flex-start;gap:.65rem;background:var(--surface);border-radius:10px;padding:.85rem;margin-bottom:.65rem;}
+    .tip-icon{font-size:1rem;flex-shrink:0;margin-top:.1rem;}
+    .tip-text{font-size:.8rem;color:var(--muted);line-height:1.5;}
+    .tip-text strong{color:var(--text);display:block;margin-bottom:.1rem;font-size:.82rem;}
+
+    /* ── SLIDERS ── */
+    .slider-group{margin-bottom:1.1rem;}
+    .slider-group label{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.5rem;}
     .slider-group label span{color:var(--accent);font-weight:700;}
-    input[type=range]{width:100%;accent-color:var(--accent);height:6px;cursor:pointer;}
-    .compound-summary{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.25rem;}
-    .summary-box{background:var(--surface);border-radius:10px;padding:1rem;text-align:center;}
-    .summary-box .s-num{font-size:1.4rem;font-weight:800;}
-    .summary-box .s-label{font-size:.72rem;color:var(--muted);margin-top:.2rem;}
-    .budget-result{background:var(--surface);border-radius:10px;padding:1rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;text-align:center;margin-top:1rem;}
-    .budget-result .res-num{font-size:1.3rem;font-weight:800;}
-    .budget-result .res-label{font-size:.7rem;color:var(--muted);}
-    .factor-item{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;}
-    .factor-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+    input[type=range]{width:100%;accent-color:var(--accent);height:6px;cursor:pointer;padding:.5rem 0;}
+
+    /* ── SUMMARY BOXES ── */
+    .compound-summary{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1.1rem;}
+    .summary-box{background:var(--surface);border-radius:10px;padding:.85rem;text-align:center;}
+    .summary-box .s-num{font-size:1.2rem;font-weight:800;}
+    .summary-box .s-label{font-size:.68rem;color:var(--muted);margin-top:.2rem;}
+
+    /* ── BUDGET RESULT ── */
+    .budget-result{background:var(--surface);border-radius:10px;padding:1rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;text-align:center;margin-top:.85rem;}
+    .budget-result .res-num{font-size:1.2rem;font-weight:800;}
+    .budget-result .res-label{font-size:.68rem;color:var(--muted);}
+
+    /* ── CREDIT FACTORS ── */
+    .factor-item{display:flex;align-items:center;gap:.65rem;margin-bottom:.9rem;}
+    .factor-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
     .factor-info{flex:1;}
-    .factor-name{font-size:.85rem;font-weight:600;}
-    .factor-pct{font-size:.75rem;color:var(--muted);}
-    .factor-bar-wrap{width:80px;}
-    .bracket-item{display:flex;align-items:center;gap:1rem;padding:.85rem 1rem;background:var(--surface);border-radius:8px;margin-bottom:.5rem;}
-    .bracket-pct{font-size:1.1rem;font-weight:800;color:var(--accent);min-width:40px;}
-    .bracket-range{font-size:.82rem;color:var(--muted);}
-    .bracket-bar{flex:1;height:6px;border-radius:99px;background:var(--border);overflow:hidden;}
+    .factor-name{font-size:.82rem;font-weight:600;}
+    .factor-pct{font-size:.72rem;color:var(--muted);}
+    .factor-bar-wrap{width:70px;}
+
+    /* ── BRACKETS ── */
+    .bracket-item{display:flex;align-items:center;gap:.85rem;padding:.75rem .9rem;background:var(--surface);border-radius:8px;margin-bottom:.45rem;}
+    .bracket-pct{font-size:1rem;font-weight:800;color:var(--accent);min-width:36px;}
+    .bracket-range{font-size:.78rem;color:var(--muted);flex:1;}
+    .bracket-bar{width:60px;height:5px;border-radius:99px;background:var(--border);overflow:hidden;flex-shrink:0;}
     .bracket-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));}
-    /* paycheck stub */
+
+    /* ── PAYSTUB ── */
     .paystub{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
-    .paystub-header{background:linear-gradient(135deg,var(--accent2),var(--accent));padding:1rem 1.25rem;display:flex;justify-content:space-between;align-items:center;}
-    .paystub-header .co{font-weight:800;color:#fff;font-size:1rem;}
-    .paystub-header .period{font-size:.75rem;color:rgba(255,255,255,.8);}
-    .paystub-row{display:flex;justify-content:space-between;padding:.6rem 1.25rem;border-bottom:1px solid var(--border);font-size:.85rem;}
+    .paystub-header{background:linear-gradient(135deg,var(--accent2),var(--accent));padding:.85rem 1.1rem;display:flex;justify-content:space-between;align-items:center;}
+    .paystub-header .co{font-weight:800;color:#fff;font-size:.95rem;}
+    .paystub-header .period{font-size:.72rem;color:rgba(255,255,255,.8);}
+    .paystub-row{display:flex;justify-content:space-between;align-items:center;padding:.65rem 1.1rem;border-bottom:1px solid var(--border);font-size:.82rem;}
     .paystub-row.total{font-weight:700;background:rgba(0,212,170,.06);}
-    .paystub-row .label{color:var(--muted);}
-    .paystub-row .val{font-weight:600;}
+    .paystub-row .label{color:var(--muted);flex:1;}
+    .paystub-row .val{font-weight:600;white-space:nowrap;margin-left:.5rem;}
     .paystub-row .val.neg{color:var(--danger);}
     .paystub-row .val.pos{color:var(--success);}
-    /* needs vs wants */
-    .nw-item{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.75rem 1rem;margin-bottom:.6rem;transition:all .2s;}
-    .nw-item .nw-name{font-size:.875rem;font-weight:500;}
-    .nw-item .nw-amt{font-size:.8rem;color:var(--accent);font-weight:700;margin-right:1rem;}
-    .nw-btns{display:flex;gap:.4rem;}
-    .nw-btn{padding:.3rem .75rem;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:.75rem;font-weight:600;transition:all .2s;}
-    .nw-btn:hover{border-color:var(--accent);}
+
+    /* ── NEEDS VS WANTS ── */
+    .nw-item{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.7rem .9rem;margin-bottom:.5rem;gap:.5rem;}
+    .nw-name{font-size:.82rem;font-weight:500;flex:1;}
+    .nw-amt{font-size:.8rem;color:var(--accent);font-weight:700;white-space:nowrap;margin-right:.5rem;}
+    .nw-btns{display:flex;gap:.35rem;flex-shrink:0;}
+    .nw-btn{padding:.35rem .65rem;border-radius:7px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:.72rem;font-weight:600;transition:all .2s;min-height:34px;}
     .nw-btn.sel-need{background:rgba(16,185,129,.15);border-color:var(--success);color:var(--success);}
     .nw-btn.sel-want{background:rgba(108,99,255,.15);border-color:var(--accent2);color:var(--accent2);}
-    .nw-totals{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem;}
-    .nw-total-box{background:var(--surface);border-radius:10px;padding:1rem;text-align:center;}
-    /* insurance cards */
-    .ins-card{background:var(--surface);border-radius:10px;padding:1rem;margin-bottom:.75rem;}
-    .ins-card h4{font-size:.9rem;font-weight:700;margin-bottom:.3rem;}
-    .ins-card p{font-size:.78rem;color:var(--muted);line-height:1.5;}
-    /* checklist */
-    .check-item{display:flex;align-items:flex-start;gap:.75rem;background:var(--surface);border-radius:10px;padding:.85rem 1rem;margin-bottom:.6rem;cursor:pointer;transition:all .2s;}
-    .check-item.done{background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.2);}
-    .check-box{width:20px;height:20px;border:2px solid var(--border);border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;margin-top:1px;}
+    .nw-totals{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-bottom:1.1rem;}
+    .nw-total-box{background:var(--surface);border-radius:10px;padding:.9rem;text-align:center;}
+
+    /* ── INSURANCE ── */
+    .ins-card{background:var(--surface);border-radius:10px;padding:.9rem;margin-bottom:.65rem;}
+    .ins-card h4{font-size:.88rem;font-weight:700;margin-bottom:.3rem;}
+    .ins-card p{font-size:.76rem;color:var(--muted);line-height:1.5;}
+
+    /* ── DEBT ── */
+    .debt-section{background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.2);border-radius:12px;padding:1rem;margin-bottom:.85rem;}
+    .debt-section.bad{background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.2);}
+    .debt-section h4{font-weight:700;margin-bottom:.5rem;font-size:.88rem;}
+    .debt-section div{font-size:.78rem;color:var(--muted);line-height:1.7;}
+
+    /* ── GOALS ── */
+    .smart-item{background:var(--surface);border-radius:10px;padding:.85rem;display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.6rem;}
+    .smart-letter{font-size:1.1rem;font-weight:900;min-width:24px;}
+    .smart-item h4{font-weight:700;font-size:.85rem;margin-bottom:.15rem;}
+    .smart-item p{font-size:.75rem;color:var(--muted);}
+    .goal-card{background:var(--surface);border-radius:12px;padding:1.1rem;margin-bottom:.85rem;}
+    .goal-card .goal-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.65rem;gap:.5rem;}
+    .goal-card h4{font-size:.9rem;font-weight:700;}
+    .goal-tag{font-size:.68rem;font-weight:600;padding:.2rem .55rem;border-radius:6px;white-space:nowrap;}
+    .goal-nums{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-bottom:.35rem;}
+
+    /* ── RENTING ── */
+    .lease-item{display:flex;align-items:flex-start;gap:.65rem;background:var(--surface);border-radius:10px;padding:.85rem;margin-bottom:.6rem;}
+
+    /* ── CHECKLIST ── */
+    .check-item{display:flex;align-items:flex-start;gap:.7rem;background:var(--surface);border-radius:10px;padding:.85rem;margin-bottom:.5rem;cursor:pointer;transition:all .2s;border:1px solid transparent;}
+    .check-item.done{background:rgba(16,185,129,.07);border-color:rgba(16,185,129,.2);}
+    .check-item:active{transform:scale(.98);}
+    .check-box{width:22px;height:22px;border:2px solid var(--border);border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;margin-top:1px;}
     .check-item.done .check-box{background:var(--success);border-color:var(--success);}
-    .check-label{font-size:.85rem;line-height:1.5;}
-    .check-label strong{display:block;margin-bottom:.15rem;}
-    .check-label span{color:var(--muted);font-size:.78rem;}
-    .check-progress{background:var(--border);border-radius:99px;height:8px;overflow:hidden;margin-bottom:1.25rem;}
+    .check-label{font-size:.82rem;line-height:1.5;}
+    .check-label strong{display:block;margin-bottom:.1rem;font-size:.84rem;}
+    .check-label span{color:var(--muted);font-size:.76rem;}
+    .check-progress{background:var(--border);border-radius:99px;height:7px;overflow:hidden;margin-bottom:1.1rem;}
     .check-progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--success));transition:width .4s;}
-    /* goal cards */
-    .goal-card{background:var(--surface);border-radius:12px;padding:1.25rem;margin-bottom:1rem;}
-    .goal-card .goal-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem;}
-    .goal-card h4{font-size:.95rem;font-weight:700;}
-    .goal-card .goal-tag{font-size:.7rem;font-weight:600;padding:.2rem .6rem;border-radius:6px;}
-    .goal-card .goal-nums{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-bottom:.4rem;}
-    /* scam cards */
-    .scam-card{background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.2);border-radius:10px;padding:1rem;margin-bottom:.75rem;}
-    .scam-card h4{font-size:.9rem;font-weight:700;color:var(--danger);margin-bottom:.3rem;}
-    .scam-card p{font-size:.78rem;color:var(--muted);line-height:1.5;}
-    /* quiz */
-    #quiz-section{background:var(--surface);border-top:1px solid var(--border);padding:5rem 2rem;}
-    .quiz-wrap{max-width:700px;margin:0 auto;}
-    .quiz-progress{display:flex;align-items:center;gap:1rem;margin-bottom:2rem;}
+
+    /* ── SCAM CARDS ── */
+    .scam-card{background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.18);border-radius:10px;padding:.9rem;margin-bottom:.65rem;}
+    .scam-card h4{font-size:.88rem;font-weight:700;color:var(--danger);margin-bottom:.3rem;}
+    .scam-card p{font-size:.76rem;color:var(--muted);line-height:1.5;}
+
+    /* ── QUIZ ── */
+    #quiz-section{background:var(--surface);border-top:1px solid var(--border);padding:3.5rem 1.25rem;}
+    .quiz-wrap{max-width:680px;margin:0 auto;}
+    .quiz-progress{display:flex;align-items:center;gap:.75rem;margin-bottom:1.75rem;}
     .progress-bar{flex:1;height:6px;background:var(--border);border-radius:99px;overflow:hidden;}
     .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .4s;}
-    .quiz-q{font-size:1.15rem;font-weight:700;margin-bottom:1.5rem;line-height:1.5;}
-    .quiz-options{display:grid;gap:.75rem;}
-    .quiz-opt{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.9rem 1.25rem;cursor:pointer;font-size:.9rem;transition:all .2s;text-align:left;}
+    .quiz-q{font-size:clamp(1rem,3.5vw,1.15rem);font-weight:700;margin-bottom:1.25rem;line-height:1.5;}
+    .quiz-options{display:grid;gap:.65rem;}
+    .quiz-opt{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.9rem 1.15rem;cursor:pointer;font-size:.9rem;transition:all .2s;text-align:left;min-height:var(--touch);line-height:1.4;}
     .quiz-opt:hover{border-color:var(--accent);color:var(--accent);}
+    .quiz-opt:active{transform:scale(.98);}
     .quiz-opt.correct{border-color:var(--success);background:rgba(16,185,129,.1);color:var(--success);}
     .quiz-opt.wrong{border-color:var(--danger);background:rgba(239,68,68,.1);color:var(--danger);}
-    .quiz-feedback{margin-top:1rem;padding:1rem;border-radius:10px;font-size:.875rem;line-height:1.6;}
+    .quiz-feedback{margin-top:.85rem;padding:.9rem;border-radius:10px;font-size:.85rem;line-height:1.6;}
     .quiz-feedback.correct-fb{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);color:var(--success);}
     .quiz-feedback.wrong-fb{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#fca5a5;}
-    .quiz-next{margin-top:1rem;display:none;background:var(--accent);color:#0a0e1a;border:none;border-radius:8px;padding:.75rem 1.5rem;font-weight:700;cursor:pointer;font-size:.9rem;}
-    .quiz-score{text-align:center;padding:2rem;}
-    .quiz-score .big{font-size:4rem;font-weight:900;color:var(--accent);}
-    .quiz-restart{margin-top:1.5rem;background:var(--accent);color:#0a0e1a;border:none;border-radius:8px;padding:.75rem 1.5rem;font-weight:700;cursor:pointer;font-size:.95rem;}
-    .gloss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;}
-    .gloss-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;}
-    .gloss-card h4{font-size:.9rem;font-weight:700;color:var(--accent);margin-bottom:.4rem;}
-    .gloss-card p{font-size:.78rem;color:var(--muted);line-height:1.55;}
-    footer{border-top:1px solid var(--border);padding:2rem;text-align:center;color:var(--muted);font-size:.82rem;}
+    .quiz-next{margin-top:.85rem;display:none;background:var(--accent);color:#0a0e1a;border:none;border-radius:10px;padding:.85rem 1.5rem;font-weight:700;cursor:pointer;font-size:.95rem;min-height:var(--touch);width:100%;}
+    .quiz-score{text-align:center;padding:2rem 1rem;}
+    .quiz-score .big{font-size:3.5rem;font-weight:900;color:var(--accent);}
+    .quiz-restart{margin-top:1.5rem;background:var(--accent);color:#0a0e1a;border:none;border-radius:10px;padding:.85rem 2rem;font-weight:700;cursor:pointer;font-size:.95rem;width:100%;max-width:280px;}
+
+    /* ── GLOSSARY ── */
+    .gloss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.85rem;}
+    .gloss-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem;}
+    .gloss-card h4{font-size:.88rem;font-weight:700;color:var(--accent);margin-bottom:.35rem;}
+    .gloss-card p{font-size:.76rem;color:var(--muted);line-height:1.55;}
+
+    /* ── FOOTER ── */
+    footer{border-top:1px solid var(--border);padding:1.75rem 1.25rem;text-align:center;color:var(--muted);font-size:.8rem;}
     footer span{color:var(--accent);}
-    .reveal{opacity:0;transform:translateY(24px);transition:all .5s ease;}
+
+    /* ── SCROLL REVEAL ── */
+    .reveal{opacity:0;transform:translateY(20px);transition:all .5s ease;}
     .reveal.visible{opacity:1;transform:translateY(0);}
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE BREAKPOINTS
+    ───────────────────────────────────────── */
+
+    /* Tablet: hide nav links, show hamburger */
+    @media(max-width:768px){
+      .nav-links,.nav-cta{display:none;}
+      .hamburger{display:flex;}
+      .two-col{grid-template-columns:1fr;}
+      .three-col{grid-template-columns:1fr 1fr;}
+      .chart-wrap{height:200px;}
+      .compound-layout{grid-template-columns:1fr !important;}
+    }
+
+    /* Mobile */
+    @media(max-width:480px){
+      nav{padding:0 1rem;}
+      section{padding:2.5rem 1rem;}
+      #quiz-section{padding:2.5rem 1rem;}
+      .topics-grid{grid-template-columns:1fr 1fr;}
+      .topic-card{padding:1.1rem;}
+      .topic-icon{font-size:1.75rem;margin-bottom:.65rem;}
+      .topic-card h3{font-size:.9rem;}
+      .topic-card p{display:none;}
+      .three-col{grid-template-columns:1fr;}
+      .hero-stats{gap:1.25rem;}
+      .stat-num{font-size:1.5rem;}
+      .compound-summary{grid-template-columns:1fr 1fr;}
+      .budget-result{grid-template-columns:1fr 1fr 1fr;}
+      .budget-result .res-num{font-size:1rem;}
+      .nw-item{flex-wrap:wrap;gap:.4rem;}
+      .nw-btns{width:100%;}
+      .nw-btn{flex:1;text-align:center;}
+      .chart-wrap{height:180px;}
+      .module-header h2{font-size:1.2rem;}
+      .card{padding:1rem;}
+      .factor-bar-wrap{display:none;}
+      .bracket-bar{display:none;}
+    }
+
+    /* Very small phones */
+    @media(max-width:360px){
+      .topics-grid{grid-template-columns:1fr;}
+      .hero h1{font-size:1.9rem;}
+      .budget-result{grid-template-columns:1fr;}
+    }
+
+    /* Safe area for iPhone notch/home bar */
+    @supports(padding:max(0px)){
+      nav{padding-left:max(1.25rem,env(safe-area-inset-left));padding-right:max(1.25rem,env(safe-area-inset-right));}
+      footer{padding-bottom:max(1.75rem,env(safe-area-inset-bottom));}
+    }
   </style>
 </head>
 <body>
 
+<!-- ═══ NAV ═══ -->
 <nav>
   <div class="logo">Start<span>Smart</span> 💸</div>
   <div class="nav-links">
@@ -188,20 +332,30 @@
     <a href="#glossary">Glossary</a>
   </div>
   <a href="#topics" class="nav-cta">Start Learning →</a>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#topics" onclick="closeMenu()">📚 Learn</a>
+  <a href="#quiz-section" onclick="closeMenu()">🧠 Quiz</a>
+  <a href="#glossary" onclick="closeMenu()">📖 Glossary</a>
+  <a href="#topics" class="m-cta" onclick="closeMenu()">Start Learning →</a>
+</div>
 
+<!-- ═══ HERO ═══ -->
 <div class="hero">
   <div class="hero-badge">✦ Free Financial Education for Teens</div>
   <h1>Money skills that<br><span class="highlight">actually matter.</span></h1>
-  <p>No boring textbooks. Clear, visual lessons on budgeting, credit, investing, taxes, and more — so you can start winning with money now.</p>
+  <p>12 interactive lessons on budgeting, credit, investing, taxes & more — built for teens, by a teen.</p>
   <div class="hero-btns">
     <a href="#topics" class="btn-primary">Start Learning</a>
     <a href="#quiz-section" class="btn-outline">Take the Quiz</a>
   </div>
   <div class="hero-stats">
-    <div class="stat"><div class="stat-num">12</div><div class="stat-label">Core Modules</div></div>
+    <div class="stat"><div class="stat-num">12</div><div class="stat-label">Modules</div></div>
     <div class="stat"><div class="stat-num">20</div><div class="stat-label">Quiz Questions</div></div>
-    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Free Forever</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Free</div></div>
   </div>
 </div>
 
@@ -219,328 +373,290 @@
     <div class="topic-card" onclick="openModule('credit')"><div class="topic-icon">💳</div><h3>Credit Scores</h3><p>What makes up your score and how to build it at 18.</p><span class="topic-badge badge-purple">Important</span></div>
     <div class="topic-card" onclick="openModule('taxes')"><div class="topic-icon">🧾</div><h3>Taxes 101</h3><p>Brackets, W-2s, and a live tax calculator.</p><span class="topic-badge badge-red">Essential</span></div>
     <div class="topic-card" onclick="openModule('banking')"><div class="topic-icon">🏦</div><h3>Banking Basics</h3><p>Checking vs savings, APY, FDIC, and avoiding fees.</p><span class="topic-badge badge-green">Beginner</span></div>
-    <div class="topic-card" onclick="openModule('paycheck')"><div class="topic-icon">💼</div><h3>Reading Your Paycheck</h3><p>Decode every line of your pay stub — FICA, net pay, and more.</p><span class="topic-badge badge-yellow">Practical</span></div>
-    <div class="topic-card" onclick="openModule('needswants')"><div class="topic-icon">🛒</div><h3>Needs vs Wants</h3><p>Categorize expenses and see where your money really goes.</p><span class="topic-badge badge-green">Beginner</span></div>
-    <div class="topic-card" onclick="openModule('insurance')"><div class="topic-icon">🛡️</div><h3>Insurance 101</h3><p>Premiums, deductibles, and the 4 types teens need to know.</p><span class="topic-badge badge-yellow">Intermediate</span></div>
-    <div class="topic-card" onclick="openModule('debt')"><div class="topic-icon">📉</div><h3>Good Debt vs Bad Debt</h3><p>Not all debt is equal — learn what to borrow and what to avoid.</p><span class="topic-badge badge-red">Important</span></div>
-    <div class="topic-card" onclick="openModule('goals')"><div class="topic-icon">🎯</div><h3>Financial Goal Setting</h3><p>SMART goals and a savings timeline calculator.</p><span class="topic-badge badge-green">Beginner</span></div>
-    <div class="topic-card" onclick="openModule('renting')"><div class="topic-icon">🏠</div><h3>Renting Your First Apt</h3><p>True cost calculator, lease terms, and what landlords check.</p><span class="topic-badge badge-purple">Practical</span></div>
-    <div class="topic-card" onclick="openModule('idtheft')"><div class="topic-icon">🪪</div><h3>Identity Theft & Fraud</h3><p>How scams target teens and how to protect yourself.</p><span class="topic-badge badge-red">Essential</span></div>
+    <div class="topic-card" onclick="openModule('paycheck')"><div class="topic-icon">💼</div><h3>Your Paycheck</h3><p>Decode every line — FICA, net pay, and more.</p><span class="topic-badge badge-yellow">Practical</span></div>
+    <div class="topic-card" onclick="openModule('needswants')"><div class="topic-icon">🛒</div><h3>Needs vs Wants</h3><p>Categorize expenses and see where money goes.</p><span class="topic-badge badge-green">Beginner</span></div>
+    <div class="topic-card" onclick="openModule('insurance')"><div class="topic-icon">🛡️</div><h3>Insurance 101</h3><p>Premiums, deductibles, and 4 types to know.</p><span class="topic-badge badge-yellow">Intermediate</span></div>
+    <div class="topic-card" onclick="openModule('debt')"><div class="topic-icon">📉</div><h3>Good vs Bad Debt</h3><p>Not all debt is equal — learn what to avoid.</p><span class="topic-badge badge-red">Important</span></div>
+    <div class="topic-card" onclick="openModule('goals')"><div class="topic-icon">🎯</div><h3>Goal Setting</h3><p>SMART goals and a savings timeline calculator.</p><span class="topic-badge badge-green">Beginner</span></div>
+    <div class="topic-card" onclick="openModule('renting')"><div class="topic-icon">🏠</div><h3>Renting Your First Apt</h3><p>True cost calculator and lease essentials.</p><span class="topic-badge badge-purple">Practical</span></div>
+    <div class="topic-card" onclick="openModule('idtheft')"><div class="topic-icon">🪪</div><h3>Identity Theft</h3><p>How scams target teens and how to stay safe.</p><span class="topic-badge badge-red">Essential</span></div>
   </div>
 
-  <!-- ── MODULE: BUDGETING ── -->
+  <!-- ── BUDGETING ── -->
   <div id="mod-budgeting" class="module">
     <div class="module-header"><button class="back-btn" onclick="closeModule()">← Back</button><h2>💰 Budgeting & Saving</h2></div>
     <div class="two-col">
       <div class="card">
         <h3>The 50/30/20 Rule</h3>
-        <p style="color:var(--muted);font-size:.85rem;margin-bottom:1.25rem;line-height:1.6">Divide after-tax income into three buckets — the simplest framework that actually works.</p>
-        <div class="rule-bar"><div class="rule-label"><span>🏠 Needs (rent, food, bills)</span><span>50%</span></div><div class="bar-track"><div class="bar-fill fill-green" style="width:50%"></div></div></div>
-        <div class="rule-bar"><div class="rule-label"><span>🎮 Wants (fun, dining, subs)</span><span>30%</span></div><div class="bar-track"><div class="bar-fill fill-purple" style="width:30%"></div></div></div>
-        <div class="rule-bar"><div class="rule-label"><span>💾 Savings & debt payoff</span><span>20%</span></div><div class="bar-track"><div class="bar-fill fill-yellow" style="width:20%"></div></div></div>
-      </div>
-      <div class="card">
-        <h3>Your Budget Calculator</h3>
-        <div class="fin-input"><label>Monthly Income (after tax)</label><input type="number" id="income-input" placeholder="e.g. 800" oninput="updateBudget()"/></div>
+        <div class="rule-bar"><div class="rule-label"><span>🏠 Needs</span><span>50%</span></div><div class="bar-track"><div class="bar-fill fill-green" style="width:50%"></div></div></div>
+        <div class="rule-bar"><div class="rule-label"><span>🎮 Wants</span><span>30%</span></div><div class="bar-track"><div class="bar-fill fill-purple" style="width:30%"></div></div></div>
+        <div class="rule-bar"><div class="rule-label"><span>💾 Savings</span><span>20%</span></div><div class="bar-track"><div class="bar-fill fill-yellow" style="width:20%"></div></div></div>
+        <div class="fin-input" style="margin-top:1rem">
+          <label>Monthly Income (after tax)</label>
+          <input type="number" inputmode="numeric" id="income-input" placeholder="e.g. 800" oninput="updateBudget()"/>
+        </div>
         <div class="budget-result">
           <div><div class="res-num" id="needs-amt" style="color:var(--success)">$0</div><div class="res-label">Needs</div></div>
           <div><div class="res-num" id="wants-amt" style="color:var(--accent2)">$0</div><div class="res-label">Wants</div></div>
           <div><div class="res-num" id="save-amt" style="color:var(--accent3)">$0</div><div class="res-label">Savings</div></div>
         </div>
       </div>
-      <div class="card" style="grid-column:span 2"><h3>Budget Breakdown</h3><div class="chart-wrap"><canvas id="budgetChart"></canvas></div></div>
+      <div class="card"><h3>Budget Breakdown</h3><div class="chart-wrap"><canvas id="budgetChart"></canvas></div></div>
     </div>
   </div>
 
-  <!-- ── MODULE: COMPOUND INTEREST ── -->
+  <!-- ── COMPOUND ── -->
   <div id="mod-compound" class="module">
     <div class="module-header"><button class="back-btn" onclick="closeModule()">← Back</button><h2>📈 Compound Interest</h2></div>
-    <div style="display:grid;grid-template-columns:320px 1fr;gap:1.5rem;flex-wrap:wrap;">
+    <div class="two-col compound-layout">
       <div class="card">
-        <h3>Adjust the Variables</h3>
+        <h3>Adjust Variables</h3>
         <div class="slider-group"><label>Monthly savings <span id="s-monthly">$100</span></label><input type="range" min="10" max="1000" value="100" step="10" id="s1" oninput="updateCompound()"></div>
         <div class="slider-group"><label>Annual return <span id="s-rate">7%</span></label><input type="range" min="1" max="15" value="7" step="0.5" id="s2" oninput="updateCompound()"></div>
         <div class="slider-group"><label>Years <span id="s-years">30</span></label><input type="range" min="5" max="50" value="30" id="s3" oninput="updateCompound()"></div>
         <div class="compound-summary">
           <div class="summary-box"><div class="s-num" id="c-total" style="color:var(--accent)">$0</div><div class="s-label">Total Value</div></div>
-          <div class="summary-box"><div class="s-num" id="c-invested" style="color:var(--accent2)">$0</div><div class="s-label">You Invested</div></div>
-          <div class="summary-box"><div class="s-num" id="c-gains" style="color:var(--success)">$0</div><div class="s-label">Interest Earned</div></div>
+          <div class="summary-box"><div class="s-num" id="c-invested" style="color:var(--accent2)">$0</div><div class="s-label">Invested</div></div>
+          <div class="summary-box"><div class="s-num" id="c-gains" style="color:var(--success)">$0</div><div class="s-label">Interest</div></div>
           <div class="summary-box"><div class="s-num" id="c-mult" style="color:var(--accent3)">0x</div><div class="s-label">Multiplier</div></div>
         </div>
-        <div class="info-box">💡 <strong style="color:var(--accent)">Starting at 16 vs 26</strong> with $100/month at 7% gives you ~$200K more by age 65. Time is your biggest asset.</div>
+        <div class="info-box">💡 Starting at 16 vs 26 with $100/mo at 7% = ~$200K more by age 65.</div>
       </div>
-      <div class="card"><h3>Growth Over Time</h3><div class="chart-wrap" style="height:380px"><canvas id="compoundChart"></canvas></div></div>
+      <div class="card"><h3>Growth Over Time</h3><div class="chart-wrap" style="height:300px"><canvas id="compoundChart"></canvas></div></div>
     </div>
   </div>
 
-  <!-- ── MODULE: CREDIT ── -->
+  <!-- ── CREDIT ── -->
   <div id="mod-credit" class="module">
     <div class="module-header"><button class="back-btn" onclick="closeModule()">← Back</button><h2>💳 Credit Scores</h2></div>
     <div class="two-col">
       <div class="card">
-        <h3>How Your Score is Calculated</h3>
-        <div class="factor-item"><div class="factor-dot" style="background:#10b981"></div><div class="factor-info"><div class="factor-name">Payment History</div><div class="factor-pct">35% of your score</div></div><div class="factor-bar-wrap"><div class="bar-track"><div class="bar-fill fill-green" style="width:100%"></div></div></div></div>
-        <div class="factor-item"><div class="factor-dot" style="background:#6c63ff"></div><div class="factor-info"><div class="factor-name">Credit Utilization</div><div class="factor-pct">30% of your score</div></div><div class="factor-bar-wrap"><div class="bar-track"><div class="bar-fill fill-purple" style="width:86%"></div></div></div></div>
-        <div class="factor-item"><div class="factor-dot" style="background:#f59e0b"></div><div class="factor-info"><div class="factor-name">Length of History</div><div class="factor-pct">15% of your score</div></div><div class="factor-bar-wrap"><div class="bar-track"><div class="bar-fill fill-yellow" style="width:43%"></div></div></div></div>
-        <div class="factor-item"><div class="factor-dot" style="background:#00d4aa"></div><div class="factor-info"><div class="factor-name">Credit Mix</div><div class="factor-pct">10% of your score</div></div><div class="factor-bar-wrap"><div class="bar-track"><div class="bar-fill fill-green" style="width:29%"></div></div></div></div>
-        <div class="factor-item"><div class="factor-dot" style="background:#ef4444"></div><div class="factor-info"><div class="factor-name">New Credit (Inquiries)</div><div class="factor-pct">10% of your score</div></div><div class="factor-bar-wrap"><div class="bar-track"><div class="bar-fill fill-red" style="width:29%"></div></div></div></div>
-        <div style="margin-top:1.25rem;display:flex;gap:.4rem;flex-wrap:wrap">
-          <span style="background:rgba(239,68,68,.15);color:var(--danger);padding:.25rem .6rem;border-radius:6px;font-size:.72rem;font-weight:600">300–579 Poor</span>
-          <span style="background:rgba(245,158,11,.15);color:var(--accent3);padding:.25rem .6rem;border-radius:6px;font-size:.72rem;font-weight:600">580–669 Fair</span>
-          <span style="background:rgba(0,212,170,.15);color:var(--accent);padding:.25rem .6rem;border-radius:6px;font-size:.72rem;font-weight:600">670–739 Good</span>
-          <span style="background:rgba(16,185,129,.2);color:var(--success);padding:.25rem .6rem;border-radius:6px;font-size:.72rem;font-weight:600">740–799 Very Good</span>
-          <span style="background:rgba(108,99,255,.15);color:var(--accent2);padding:.25rem .6rem;border-radius:6px;font-size:.72rem;font-weight:600">800–850 Exceptional</span>
+        <h3>Score Factors</h3>
+        <div class="factor-item"><div class="factor-dot" style="background:#10b981"></div><div class="factor-info"><div class="factor-name">Payment History</div><div class="factor-pct">35%</div></div><div class="factor-bar-wrap"><div class="bar-track"><div class="bar-fill fill-green" style="width:100%"></div></div></div></div>
+        <div class="factor-item"><div class="factor-dot" style="background:#6c63ff"></div><div class="factor-info"><div class="factor-name">Credit Utilization</div><div class="factor-pct">30%</div></div><div class="factor-bar-wrap"><div class="bar-track"><div class="bar-fill fill-purple" style="width:86%"></div></div></div></div>
+        <div class="factor-item"><div class="factor-dot" style="background:#f59e0b"></div><div class="factor-info"><div class="factor-name">Length of History</div><div class="factor-pct">15%</div></div><div class="factor-bar-wrap"><div class="bar-track"><div class="bar-fill fill-yellow" style="width:43%"></div></div></div></div>
+        <div class="factor-item"><div class="factor-dot" style="background:#00d4aa"></div><div class="factor-info"><div class="factor-name">Credit Mix</div><div class="factor-pct">10%</div></div><div class="factor-bar-wrap"><div class="bar-track"><div class="bar-fill fill-green" style="width:29%"></div></div></div></div>
+        <div class="factor-item"><div class="factor-dot" style="background:#ef4444"></div><div class="factor-info"><div class="factor-name">New Credit</div><div class="factor-pct">10%</div></div><div class="factor-bar-wrap"><div class="bar-track"><div class="bar-fill fill-red" style="width:29%"></div></div></div></div>
+        <div style="margin-top:1rem;display:flex;gap:.35rem;flex-wrap:wrap">
+          <span style="background:rgba(239,68,68,.15);color:var(--danger);padding:.2rem .55rem;border-radius:6px;font-size:.68rem;font-weight:600">300–579 Poor</span>
+          <span style="background:rgba(245,158,11,.15);color:var(--accent3);padding:.2rem .55rem;border-radius:6px;font-size:.68rem;font-weight:600">580–669 Fair</span>
+          <span style="background:rgba(0,212,170,.15);color:var(--accent);padding:.2rem .55rem;border-radius:6px;font-size:.68rem;font-weight:600">670–739 Good</span>
+          <span style="background:rgba(16,185,129,.2);color:var(--success);padding:.2rem .55rem;border-radius:6px;font-size:.68rem;font-weight:600">740–799 Very Good</span>
+          <span style="background:rgba(108,99,255,.15);color:var(--accent2);padding:.2rem .55rem;border-radius:6px;font-size:.68rem;font-weight:600">800–850 Exceptional</span>
         </div>
       </div>
       <div class="card">
-        <h3>Score Breakdown Chart</h3>
+        <h3>Score Breakdown</h3>
         <div class="chart-wrap"><canvas id="creditChart"></canvas></div>
-        <div style="margin-top:1.25rem">
-          <div class="tip-item"><div class="tip-icon">✅</div><div class="tip-text"><strong>Always pay on time</strong>One missed payment can drop your score 50–100 points. Set autopay.</div></div>
-          <div class="tip-item"><div class="tip-icon">📊</div><div class="tip-text"><strong>Keep utilization under 30%</strong>On a $500 limit, don't carry more than $150.</div></div>
-          <div class="tip-item"><div class="tip-icon">🏦</div><div class="tip-text"><strong>Start with a secured card at 18</strong>$200 deposit, low risk, builds real history.</div></div>
+        <div style="margin-top:1rem">
+          <div class="tip-item"><div class="tip-icon">✅</div><div class="tip-text"><strong>Pay on time always</strong>One miss = 50–100 point drop. Set autopay.</div></div>
+          <div class="tip-item"><div class="tip-icon">📊</div><div class="tip-text"><strong>Stay under 30% utilization</strong>$500 limit → keep balance under $150.</div></div>
+          <div class="tip-item"><div class="tip-icon">🏦</div><div class="tip-text"><strong>Start with a secured card at 18</strong>$200 deposit, real credit history, low risk.</div></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ── MODULE: TAXES ── -->
+  <!-- ── TAXES ── -->
   <div id="mod-taxes" class="module">
     <div class="module-header"><button class="back-btn" onclick="closeModule()">← Back</button><h2>🧾 Taxes 101</h2></div>
     <div class="two-col">
       <div class="card">
-        <h3>2024 Federal Tax Brackets (Single)</h3>
-        <div class="bracket-item"><div class="bracket-pct">10%</div><div><div class="bracket-range">Up to $11,600</div></div><div class="bracket-bar"><div class="bracket-fill" style="width:10%"></div></div></div>
-        <div class="bracket-item"><div class="bracket-pct">12%</div><div><div class="bracket-range">$11,601 – $47,150</div></div><div class="bracket-bar"><div class="bracket-fill" style="width:24%"></div></div></div>
-        <div class="bracket-item"><div class="bracket-pct">22%</div><div><div class="bracket-range">$47,151 – $100,525</div></div><div class="bracket-bar"><div class="bracket-fill" style="width:44%"></div></div></div>
-        <div class="bracket-item"><div class="bracket-pct">24%</div><div><div class="bracket-range">$100,526 – $191,950</div></div><div class="bracket-bar"><div class="bracket-fill" style="width:58%"></div></div></div>
-        <div class="bracket-item"><div class="bracket-pct">32%</div><div><div class="bracket-range">$191,951+</div></div><div class="bracket-bar"><div class="bracket-fill" style="width:72%"></div></div></div>
-        <p style="margin-top:1rem;font-size:.78rem;color:var(--muted);line-height:1.6">⚠️ Brackets are <strong style="color:var(--text)">marginal</strong> — you only pay each rate on income within that range, not on everything.</p>
+        <h3>2024 Tax Brackets (Single)</h3>
+        <div class="bracket-item"><div class="bracket-pct">10%</div><div class="bracket-range">Up to $11,600</div><div class="bracket-bar"><div class="bracket-fill" style="width:10%"></div></div></div>
+        <div class="bracket-item"><div class="bracket-pct">12%</div><div class="bracket-range">$11,601–$47,150</div><div class="bracket-bar"><div class="bracket-fill" style="width:24%"></div></div></div>
+        <div class="bracket-item"><div class="bracket-pct">22%</div><div class="bracket-range">$47,151–$100,525</div><div class="bracket-bar"><div class="bracket-fill" style="width:44%"></div></div></div>
+        <div class="bracket-item"><div class="bracket-pct">24%</div><div class="bracket-range">$100,526–$191,950</div><div class="bracket-bar"><div class="bracket-fill" style="width:58%"></div></div></div>
+        <div class="bracket-item"><div class="bracket-pct">32%</div><div class="bracket-range">$191,951+</div><div class="bracket-bar"><div class="bracket-fill" style="width:72%"></div></div></div>
+        <p style="margin-top:.85rem;font-size:.75rem;color:var(--muted);line-height:1.6">⚠️ Brackets are <strong style="color:var(--text)">marginal</strong> — you only pay each rate on income within that range.</p>
       </div>
       <div class="card">
         <h3>Tax Calculator</h3>
-        <div class="fin-input"><label>Annual gross income</label><input type="number" id="tax-income" placeholder="e.g. 18000" oninput="updateTax()"/></div>
-        <div class="result-box" id="tax-result">
+        <div class="fin-input"><label>Annual gross income</label><input type="number" inputmode="numeric" id="tax-income" placeholder="e.g. 18000" oninput="updateTax()"/></div>
+        <div class="result-box">
           <div class="big" id="tax-owed">$0</div>
           <div class="sub">Federal tax owed</div>
-          <div style="font-size:.9rem;font-weight:700;margin-top:.75rem;color:var(--muted)" id="eff-rate">Enter income above</div>
+          <div style="font-size:.85rem;font-weight:600;margin-top:.65rem;color:var(--muted)" id="eff-rate">Enter income above</div>
         </div>
-        <div class="chart-wrap" style="height:200px;margin-top:1rem"><canvas id="taxChart"></canvas></div>
-        <div class="warn-box">💡 <strong style="color:var(--accent3)">Standard Deduction ($14,600)</strong> — First $14,600 of your income isn't taxed at all!</div>
+        <div class="chart-wrap" style="margin-top:.85rem"><canvas id="taxChart"></canvas></div>
+        <div class="warn-box">💡 <strong style="color:var(--accent3)">Standard Deduction $14,600</strong> — First $14,600 of income isn't taxed!</div>
       </div>
     </div>
-    <div class="card" style="margin-top:1.25rem">
-      <h3 style="margin-bottom:1rem">Key Tax Documents</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem">
-        <div style="background:var(--surface);border-radius:10px;padding:1rem"><div style="font-size:1.5rem;margin-bottom:.5rem">📄</div><div style="font-weight:700;font-size:.9rem;margin-bottom:.3rem">W-2</div><div style="font-size:.78rem;color:var(--muted);line-height:1.5">Shows your wages and taxes withheld. Arrives by Jan 31.</div></div>
-        <div style="background:var(--surface);border-radius:10px;padding:1rem"><div style="font-size:1.5rem;margin-bottom:.5rem">📋</div><div style="font-weight:700;font-size:.9rem;margin-bottom:.3rem">W-4</div><div style="font-size:.78rem;color:var(--muted);line-height:1.5">Fill out when starting a job — tells employer how much to withhold.</div></div>
-        <div style="background:var(--surface);border-radius:10px;padding:1rem"><div style="font-size:1.5rem;margin-bottom:.5rem">🧾</div><div style="font-weight:700;font-size:.9rem;margin-bottom:.3rem">1099</div><div style="font-size:.78rem;color:var(--muted);line-height:1.5">For freelance/side hustle income. No tax withheld — you pay quarterly.</div></div>
-        <div style="background:var(--surface);border-radius:10px;padding:1rem"><div style="font-size:1.5rem;margin-bottom:.5rem">🗂️</div><div style="font-weight:700;font-size:.9rem;margin-bottom:.3rem">1040</div><div style="font-size:.78rem;color:var(--muted);line-height:1.5">Main federal return. File by April 15. Free via IRS Free File under $79K.</div></div>
+    <div class="card" style="margin-top:1rem">
+      <h3 style="margin-bottom:.85rem">Key Documents</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.85rem">
+        <div style="background:var(--surface);border-radius:10px;padding:.9rem"><div style="font-size:1.3rem;margin-bottom:.4rem">📄</div><div style="font-weight:700;font-size:.85rem;margin-bottom:.25rem">W-2</div><div style="font-size:.75rem;color:var(--muted);line-height:1.5">Wages + taxes withheld. Arrives by Jan 31.</div></div>
+        <div style="background:var(--surface);border-radius:10px;padding:.9rem"><div style="font-size:1.3rem;margin-bottom:.4rem">📋</div><div style="font-weight:700;font-size:.85rem;margin-bottom:.25rem">W-4</div><div style="font-size:.75rem;color:var(--muted);line-height:1.5">Fill out when starting a job. Controls withholding.</div></div>
+        <div style="background:var(--surface);border-radius:10px;padding:.9rem"><div style="font-size:1.3rem;margin-bottom:.4rem">🧾</div><div style="font-weight:700;font-size:.85rem;margin-bottom:.25rem">1099</div><div style="font-size:.75rem;color:var(--muted);line-height:1.5">Freelance income. You pay taxes quarterly.</div></div>
+        <div style="background:var(--surface);border-radius:10px;padding:.9rem"><div style="font-size:1.3rem;margin-bottom:.4rem">🗂️</div><div style="font-weight:700;font-size:.85rem;margin-bottom:.25rem">1040</div><div style="font-size:.75rem;color:var(--muted);line-height:1.5">Main return. File by April 15. Free under $79K.</div></div>
       </div>
     </div>
   </div>
 
-  <!-- ── MODULE: BANKING ── -->
+  <!-- ── BANKING ── -->
   <div id="mod-banking" class="module">
     <div class="module-header"><button class="back-btn" onclick="closeModule()">← Back</button><h2>🏦 Banking Basics</h2></div>
     <div class="two-col">
       <div class="card">
         <h3>Checking vs. Savings</h3>
-        <div style="overflow-x:auto">
-          <table style="width:100%;border-collapse:collapse;font-size:.82rem">
+        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
+          <table style="width:100%;border-collapse:collapse;font-size:.8rem;min-width:260px">
             <thead><tr style="border-bottom:1px solid var(--border)">
-              <th style="text-align:left;padding:.6rem .5rem;color:var(--muted);font-weight:600"></th>
-              <th style="padding:.6rem .5rem;color:var(--accent);font-weight:700">Checking</th>
-              <th style="padding:.6rem .5rem;color:var(--accent2);font-weight:700">Savings</th>
+              <th style="text-align:left;padding:.55rem .4rem;color:var(--muted);font-weight:600"></th>
+              <th style="padding:.55rem .4rem;color:var(--accent);font-weight:700">Checking</th>
+              <th style="padding:.55rem .4rem;color:var(--accent2);font-weight:700">Savings</th>
             </tr></thead>
             <tbody>
-              <tr style="border-bottom:1px solid var(--border)"><td style="padding:.65rem .5rem;color:var(--muted)">Purpose</td><td style="padding:.65rem .5rem;text-align:center">Daily spending</td><td style="padding:.65rem .5rem;text-align:center">Store & grow money</td></tr>
-              <tr style="border-bottom:1px solid var(--border)"><td style="padding:.65rem .5rem;color:var(--muted)">Debit card</td><td style="padding:.65rem .5rem;text-align:center">✅ Yes</td><td style="padding:.65rem .5rem;text-align:center">Usually no</td></tr>
-              <tr style="border-bottom:1px solid var(--border)"><td style="padding:.65rem .5rem;color:var(--muted)">Interest (APY)</td><td style="padding:.65rem .5rem;text-align:center">~0% – 0.1%</td><td style="padding:.65rem .5rem;text-align:center">0.5% – 5%+</td></tr>
-              <tr style="border-bottom:1px solid var(--border)"><td style="padding:.65rem .5rem;color:var(--muted)">Withdrawals</td><td style="padding:.65rem .5rem;text-align:center">Unlimited</td><td style="padding:.65rem .5rem;text-align:center">Sometimes limited</td></tr>
-              <tr><td style="padding:.65rem .5rem;color:var(--muted)">Best for</td><td style="padding:.65rem .5rem;text-align:center">Bills, groceries</td><td style="padding:.65rem .5rem;text-align:center">Emergency fund, goals</td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:.55rem .4rem;color:var(--muted)">Purpose</td><td style="padding:.55rem .4rem;text-align:center">Daily spending</td><td style="padding:.55rem .4rem;text-align:center">Grow money</td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:.55rem .4rem;color:var(--muted)">Debit card</td><td style="padding:.55rem .4rem;text-align:center">✅</td><td style="padding:.55rem .4rem;text-align:center">Usually no</td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:.55rem .4rem;color:var(--muted)">APY</td><td style="padding:.55rem .4rem;text-align:center">~0%</td><td style="padding:.55rem .4rem;text-align:center">0.5–5%+</td></tr>
+              <tr><td style="padding:.55rem .4rem;color:var(--muted)">Best for</td><td style="padding:.55rem .4rem;text-align:center">Bills, groceries</td><td style="padding:.55rem .4rem;text-align:center">Emergency fund</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="info-box">🏛️ <strong style="color:var(--accent)">FDIC Insurance</strong> protects your deposits up to <strong style="color:var(--text)">$250,000 per bank</strong> — if the bank fails, the government covers you.</div>
+        <div class="info-box">🏛️ <strong style="color:var(--accent)">FDIC Insurance</strong> protects deposits up to <strong style="color:var(--text)">$250,000 per bank</strong>.</div>
+        <div style="margin-top:1rem">
+          <div class="tip-item"><div class="tip-icon">💸</div><div class="tip-text"><strong>Overdraft fees ~$35</strong>Turn off overdraft protection or keep a cash buffer.</div></div>
+          <div class="tip-item"><div class="tip-icon">🏧</div><div class="tip-text"><strong>Out-of-network ATM</strong>$2–5 per use. Use your bank's ATM or get cashback at stores.</div></div>
+        </div>
       </div>
       <div class="card">
-        <h3>APY Calculator — How Much Will You Earn?</h3>
+        <h3>APY Growth Calculator</h3>
         <div class="fin-input">
-          <label>Starting balance</label>
-          <input type="number" id="bank-balance" placeholder="e.g. 1000" oninput="updateBank()"/>
-          <label>Annual APY (%)</label>
-          <input type="number" id="bank-apy" placeholder="e.g. 4.5" step="0.1" oninput="updateBank()"/>
-          <label>Years</label>
-          <input type="number" id="bank-years" placeholder="e.g. 3" oninput="updateBank()"/>
+          <label>Starting balance ($)</label><input type="number" inputmode="numeric" id="bank-balance" placeholder="e.g. 1000" oninput="updateBank()"/>
+          <label>Annual APY (%)</label><input type="number" inputmode="decimal" id="bank-apy" placeholder="e.g. 4.5" step="0.1" oninput="updateBank()"/>
+          <label>Years</label><input type="number" inputmode="numeric" id="bank-years" placeholder="e.g. 3" oninput="updateBank()"/>
         </div>
         <div class="result-box">
           <div class="big" id="bank-result">$0</div>
           <div class="sub" id="bank-sub">Enter values above</div>
         </div>
-        <div class="chart-wrap" style="margin-top:1rem;height:180px"><canvas id="bankChart"></canvas></div>
-      </div>
-    </div>
-    <div class="card" style="margin-top:1.25rem">
-      <h3 style="margin-bottom:1rem">Fees to Avoid</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem">
-        <div style="background:var(--surface);border-radius:10px;padding:1rem"><div style="font-size:1.3rem;margin-bottom:.4rem">💸</div><div style="font-weight:700;font-size:.85rem;margin-bottom:.3rem">Overdraft Fee</div><div style="font-size:.75rem;color:var(--muted);line-height:1.5">~$35/occurrence. Turn off overdraft protection or keep a buffer.</div></div>
-        <div style="background:var(--surface);border-radius:10px;padding:1rem"><div style="font-size:1.3rem;margin-bottom:.4rem">🏧</div><div style="font-weight:700;font-size:.85rem;margin-bottom:.3rem">Out-of-Network ATM</div><div style="font-size:.75rem;color:var(--muted);line-height:1.5">$2–5 per use. Use your bank's ATM or get cashback at stores.</div></div>
-        <div style="background:var(--surface);border-radius:10px;padding:1rem"><div style="font-size:1.3rem;margin-bottom:.4rem">📅</div><div style="font-weight:700;font-size:.85rem;margin-bottom:.3rem">Monthly Maintenance</div><div style="font-size:.75rem;color:var(--muted);line-height:1.5">$5–15/month. Many banks waive it — choose a free account.</div></div>
-        <div style="background:var(--surface);border-radius:10px;padding:1rem"><div style="font-size:1.3rem;margin-bottom:.4rem">📩</div><div style="font-weight:700;font-size:.85rem;margin-bottom:.3rem">Paper Statement</div><div style="font-size:.75rem;color:var(--muted);line-height:1.5">$1–3/month. Go paperless — it's free and better for the planet.</div></div>
+        <div class="chart-wrap" style="margin-top:.85rem"><canvas id="bankChart"></canvas></div>
       </div>
     </div>
   </div>
 
-  <!-- ── MODULE: PAYCHECK ── -->
+  <!-- ── PAYCHECK ── -->
   <div id="mod-paycheck" class="module">
     <div class="module-header"><button class="back-btn" onclick="closeModule()">← Back</button><h2>💼 Reading Your Paycheck</h2></div>
     <div class="two-col">
       <div class="card">
         <h3>Interactive Pay Stub</h3>
         <div class="fin-input">
-          <label>Hourly wage ($)</label><input type="number" id="py-wage" placeholder="e.g. 15" oninput="updatePaycheck()"/>
-          <label>Hours worked this pay period</label><input type="number" id="py-hours" placeholder="e.g. 80" oninput="updatePaycheck()"/>
+          <label>Hourly wage ($)</label><input type="number" inputmode="decimal" id="py-wage" placeholder="e.g. 15" oninput="updatePaycheck()"/>
+          <label>Hours this pay period</label><input type="number" inputmode="numeric" id="py-hours" placeholder="e.g. 80" oninput="updatePaycheck()"/>
           <label>Filing status</label>
           <select id="py-status" onchange="updatePaycheck()"><option value="single">Single</option><option value="exempt">Exempt (under $14,600/yr)</option></select>
         </div>
-        <div id="paystub-box" style="margin-top:1rem">
-          <div class="paystub">
-            <div class="paystub-header"><span class="co">StartSmart Co.</span><span class="period">Pay Period</span></div>
-            <div class="paystub-row"><span class="label">Gross Pay</span><span class="val pos" id="ps-gross">$0.00</span></div>
-            <div class="paystub-row"><span class="label">Federal Income Tax</span><span class="val neg" id="ps-fed">-$0.00</span></div>
-            <div class="paystub-row"><span class="label">Social Security (6.2%)</span><span class="val neg" id="ps-ss">-$0.00</span></div>
-            <div class="paystub-row"><span class="label">Medicare (1.45%)</span><span class="val neg" id="ps-med">-$0.00</span></div>
-            <div class="paystub-row total"><span class="label">NET PAY (Take-Home)</span><span class="val pos" id="ps-net">$0.00</span></div>
-          </div>
+        <div class="paystub">
+          <div class="paystub-header"><span class="co">StartSmart Co.</span><span class="period">Pay Period</span></div>
+          <div class="paystub-row"><span class="label">Gross Pay</span><span class="val pos" id="ps-gross">$0.00</span></div>
+          <div class="paystub-row"><span class="label">Federal Income Tax</span><span class="val neg" id="ps-fed">-$0.00</span></div>
+          <div class="paystub-row"><span class="label">Social Security (6.2%)</span><span class="val neg" id="ps-ss">-$0.00</span></div>
+          <div class="paystub-row"><span class="label">Medicare (1.45%)</span><span class="val neg" id="ps-med">-$0.00</span></div>
+          <div class="paystub-row total"><span class="label">NET PAY</span><span class="val pos" id="ps-net">$0.00</span></div>
         </div>
       </div>
       <div class="card">
         <h3>Deductions Breakdown</h3>
         <div class="chart-wrap"><canvas id="paycheckChart"></canvas></div>
-        <div style="margin-top:1.25rem">
-          <div class="tip-item"><div class="tip-icon">🏛️</div><div class="tip-text"><strong>What is FICA?</strong>Social Security (6.2%) + Medicare (1.45%) = 7.65% of every paycheck. Your employer matches this too.</div></div>
-          <div class="tip-item"><div class="tip-icon">💡</div><div class="tip-text"><strong>Exempt from withholding?</strong>If you earned under $14,600 last year AND expect the same this year, you can claim exempt on your W-4 — no federal income tax withheld.</div></div>
+        <div style="margin-top:1rem">
+          <div class="tip-item"><div class="tip-icon">🏛️</div><div class="tip-text"><strong>What is FICA?</strong>Social Security (6.2%) + Medicare (1.45%) = 7.65% of every paycheck. Your employer matches this.</div></div>
+          <div class="tip-item"><div class="tip-icon">💡</div><div class="tip-text"><strong>Claiming exempt</strong>If you earned under $14,600 last year and expect the same this year, claim exempt on W-4.</div></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ── MODULE: NEEDS VS WANTS ── -->
+  <!-- ── NEEDS VS WANTS ── -->
   <div id="mod-needswants" class="module">
     <div class="module-header"><button class="back-btn" onclick="closeModule()">← Back</button><h2>🛒 Needs vs Wants</h2></div>
     <div class="two-col">
       <div class="card">
         <h3>Categorize These Expenses</h3>
-        <p style="color:var(--muted);font-size:.82rem;margin-bottom:1rem;line-height:1.6">Click each expense to label it as a Need or a Want. Watch your totals update in real time.</p>
+        <p style="color:var(--muted);font-size:.8rem;margin-bottom:.9rem;line-height:1.6">Tap each expense to label it a Need or a Want.</p>
         <div id="nw-list"></div>
       </div>
       <div class="card">
         <h3>Your Spending Split</h3>
         <div class="nw-totals">
-          <div class="nw-total-box"><div style="font-size:1.6rem;font-weight:900;color:var(--success)" id="nw-need-total">$0</div><div style="font-size:.75rem;color:var(--muted);margin-top:.25rem">Total Needs</div></div>
-          <div class="nw-total-box"><div style="font-size:1.6rem;font-weight:900;color:var(--accent2)" id="nw-want-total">$0</div><div style="font-size:.75rem;color:var(--muted);margin-top:.25rem">Total Wants</div></div>
+          <div class="nw-total-box"><div style="font-size:1.5rem;font-weight:900;color:var(--success)" id="nw-need-total">$0</div><div style="font-size:.72rem;color:var(--muted);margin-top:.2rem">Needs</div></div>
+          <div class="nw-total-box"><div style="font-size:1.5rem;font-weight:900;color:var(--accent2)" id="nw-want-total">$0</div><div style="font-size:.72rem;color:var(--muted);margin-top:.2rem">Wants</div></div>
         </div>
-        <div class="chart-wrap" style="height:220px"><canvas id="nwChart"></canvas></div>
-        <div class="info-box" style="margin-top:1rem">💡 Many people are surprised how much of their spending is wants. Even small subscriptions add up to $100+/month!</div>
+        <div class="chart-wrap"><canvas id="nwChart"></canvas></div>
+        <div class="info-box" style="margin-top:.85rem">💡 Most people are surprised how much of their spending is wants. Small subscriptions alone can add up to $100+/month!</div>
       </div>
     </div>
   </div>
 
-  <!-- ── MODULE: INSURANCE ── -->
+  <!-- ── INSURANCE ── -->
   <div id="mod-insurance" class="module">
     <div class="module-header"><button class="back-btn" onclick="closeModule()">← Back</button><h2>🛡️ Insurance 101</h2></div>
     <div class="two-col">
       <div class="card">
         <h3>4 Types You Need to Know</h3>
-        <div class="ins-card"><h4>🏥 Health Insurance</h4><p>Covers doctor visits, hospital stays, prescriptions. You pay a monthly <strong>premium</strong> and a <strong>deductible</strong> before coverage kicks in. Under 26? You can stay on your parent's plan.</p></div>
-        <div class="ins-card"><h4>🚗 Auto Insurance</h4><p>Required by law to drive. Covers accidents, theft, and liability. Liability (covering others) is the minimum. Get collision + comprehensive if your car is worth over ~$4,000.</p></div>
-        <div class="ins-card"><h4>🏠 Renters Insurance</h4><p>Covers your stuff if there's a fire, theft, or flooding (~$15/month). Your landlord's insurance covers the building, NOT your belongings.</p></div>
-        <div class="ins-card"><h4>🌂 Life Insurance</h4><p>Pays a lump sum to your family if you die. Term life insurance is cheapest — lock it in young when you're healthy. Teens rarely need this yet, but it's good to understand it.</p></div>
+        <div class="ins-card"><h4>🏥 Health Insurance</h4><p>Covers doctor visits and hospital stays. Pay a monthly <strong>premium</strong>; after your <strong>deductible</strong>, insurance pays the rest. Stay on parents' plan until 26.</p></div>
+        <div class="ins-card"><h4>🚗 Auto Insurance</h4><p>Required by law to drive. Liability covers others; add collision/comprehensive if your car is worth $4,000+.</p></div>
+        <div class="ins-card"><h4>🏠 Renters Insurance</h4><p>~$15/month covers YOUR belongings in a fire or theft. Your landlord's policy covers the building, not your stuff.</p></div>
+        <div class="ins-card"><h4>🌂 Life Insurance</h4><p>Term life is cheapest — lock it in young when healthy. Most teens don't need it yet, but understand it early.</p></div>
       </div>
       <div class="card">
-        <h3>Key Terms Explained</h3>
-        <div class="chart-wrap" style="height:220px"><canvas id="insuranceChart"></canvas></div>
-        <div style="margin-top:1.25rem">
-          <div class="tip-item"><div class="tip-icon">💵</div><div class="tip-text"><strong>Premium</strong>What you pay every month to keep your insurance active. Like a subscription fee.</div></div>
-          <div class="tip-item"><div class="tip-icon">🎯</div><div class="tip-text"><strong>Deductible</strong>What you pay OUT OF POCKET before insurance covers anything. Higher deductible = lower premium.</div></div>
-          <div class="tip-item"><div class="tip-icon">🔢</div><div class="tip-text"><strong>Copay</strong>A fixed fee you pay per visit (e.g., $20 per doctor visit) after your deductible is met.</div></div>
-          <div class="tip-item"><div class="tip-icon">📊</div><div class="tip-text"><strong>Out-of-Pocket Max</strong>The most you'll ever pay in a year. After that, insurance covers 100%.</div></div>
+        <h3>Cost Comparison Chart</h3>
+        <div class="chart-wrap"><canvas id="insuranceChart"></canvas></div>
+        <div style="margin-top:1rem">
+          <div class="tip-item"><div class="tip-icon">💵</div><div class="tip-text"><strong>Premium</strong>Monthly fee to keep coverage active. Think of it like a subscription.</div></div>
+          <div class="tip-item"><div class="tip-icon">🎯</div><div class="tip-text"><strong>Deductible</strong>What you pay out-of-pocket before insurance covers anything. Higher deductible = lower premium.</div></div>
+          <div class="tip-item"><div class="tip-icon">🔢</div><div class="tip-text"><strong>Copay</strong>Fixed fee per visit (e.g. $20) after your deductible is met.</div></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ── MODULE: DEBT ── -->
+  <!-- ── DEBT ── -->
   <div id="mod-debt" class="module">
     <div class="module-header"><button class="back-btn" onclick="closeModule()">← Back</button><h2>📉 Good Debt vs Bad Debt</h2></div>
     <div class="two-col">
       <div class="card">
-        <h3>Not All Debt is Equal</h3>
-        <div style="background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.2);border-radius:12px;padding:1.1rem;margin-bottom:1rem">
-          <div style="font-weight:700;color:var(--success);margin-bottom:.5rem">✅ Good Debt — Builds Value</div>
-          <div style="font-size:.82rem;color:var(--muted);line-height:1.7">
-            <div style="margin-bottom:.35rem">📚 <strong style="color:var(--text)">Student Loans</strong> — Invests in your earning potential (borrow the minimum you need)</div>
-            <div style="margin-bottom:.35rem">🏠 <strong style="color:var(--text)">Mortgage</strong> — Builds equity in an appreciating asset</div>
-            <div>🏢 <strong style="color:var(--text)">Business Loan</strong> — Funds something that can generate income</div>
-          </div>
+        <h3>Not All Debt Is Equal</h3>
+        <div class="debt-section"><h4 style="color:var(--success)">✅ Good Debt — Builds Value</h4><div>📚 <strong style="color:var(--text)">Student Loans</strong> — invests in earning potential<br>🏠 <strong style="color:var(--text)">Mortgage</strong> — builds equity in an asset<br>🏢 <strong style="color:var(--text)">Business Loan</strong> — funds income generation</div></div>
+        <div class="debt-section bad"><h4 style="color:var(--danger)">❌ Bad Debt — Drains Value</h4><div>💳 <strong style="color:var(--text)">Credit Card Balance</strong> — 20–30% APR<br>🚗 <strong style="color:var(--text)">Luxury Car Loan</strong> — car depreciates fast<br>📱 <strong style="color:var(--text)">Buy-Now-Pay-Later</strong> — hidden fees, easy to overspend</div></div>
+        <h3 style="margin-top:1rem;margin-bottom:.75rem">DTI Calculator</h3>
+        <div class="fin-input">
+          <label>Monthly debt payments ($)</label><input type="number" inputmode="numeric" id="dti-debt" placeholder="e.g. 400" oninput="updateDTI()"/>
+          <label>Monthly gross income ($)</label><input type="number" inputmode="numeric" id="dti-income" placeholder="e.g. 2000" oninput="updateDTI()"/>
         </div>
-        <div style="background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.2);border-radius:12px;padding:1.1rem">
-          <div style="font-weight:700;color:var(--danger);margin-bottom:.5rem">❌ Bad Debt — Drains Value</div>
-          <div style="font-size:.82rem;color:var(--muted);line-height:1.7">
-            <div style="margin-bottom:.35rem">💳 <strong style="color:var(--text)">Credit Card Balance</strong> — 20–30% APR destroys wealth fast</div>
-            <div style="margin-bottom:.35rem">🚗 <strong style="color:var(--text)">Car Loan for Luxury</strong> — Cars depreciate; only borrow what you need</div>
-            <div>📱 <strong style="color:var(--text)">Buy-Now-Pay-Later</strong> — Easy to overspend, often has hidden fees</div>
-          </div>
-        </div>
-        <div style="margin-top:1.25rem">
-          <h3 style="margin-bottom:.75rem">Debt-to-Income (DTI) Calculator</h3>
-          <div class="fin-input">
-            <label>Monthly debt payments ($)</label><input type="number" id="dti-debt" placeholder="e.g. 400" oninput="updateDTI()"/>
-            <label>Monthly gross income ($)</label><input type="number" id="dti-income" placeholder="e.g. 2000" oninput="updateDTI()"/>
-          </div>
-          <div class="result-box">
-            <div class="big" id="dti-result">0%</div>
-            <div class="sub" id="dti-msg">Enter values above</div>
-          </div>
-        </div>
+        <div class="result-box"><div class="big" id="dti-result">0%</div><div class="sub" id="dti-msg">Enter values above</div></div>
       </div>
       <div class="card">
-        <h3>The True Cost of Credit Card Debt</h3>
-        <p style="color:var(--muted);font-size:.82rem;margin-bottom:1rem;line-height:1.6">This chart shows how much a $3,000 credit card balance grows at 25% APR if you only make minimum payments vs paying it off aggressively.</p>
-        <div class="chart-wrap" style="height:300px"><canvas id="debtChart"></canvas></div>
-        <div class="warn-box" style="margin-top:1rem">⚠️ A $3,000 balance at 25% APR with minimum payments can take <strong style="color:var(--accent3)">10+ years</strong> to pay off and cost you $4,000+ in interest.</div>
+        <h3>True Cost of Credit Card Debt</h3>
+        <p style="color:var(--muted);font-size:.78rem;margin-bottom:.85rem;line-height:1.6">$3,000 balance at 25% APR — minimum payments vs aggressive payoff.</p>
+        <div class="chart-wrap" style="height:260px"><canvas id="debtChart"></canvas></div>
+        <div class="warn-box">⚠️ Minimum payments on $3,000 at 25% APR can take <strong style="color:var(--accent3)">10+ years</strong> and cost $4,000+ in interest.</div>
       </div>
     </div>
   </div>
 
-  <!-- ── MODULE: GOALS ── -->
+  <!-- ── GOALS ── -->
   <div id="mod-goals" class="module">
     <div class="module-header"><button class="back-btn" onclick="closeModule()">← Back</button><h2>🎯 Financial Goal Setting</h2></div>
     <div class="two-col">
       <div class="card">
         <h3>The SMART Framework</h3>
-        <div style="display:grid;gap:.75rem;margin-bottom:1.25rem">
-          <div style="background:var(--surface);border-radius:10px;padding:.9rem;display:flex;gap:.75rem;align-items:flex-start"><div style="font-size:1.2rem;font-weight:900;color:var(--accent);min-width:28px">S</div><div><div style="font-weight:700;font-size:.88rem">Specific</div><div style="font-size:.78rem;color:var(--muted)">Not "save money" → "Save $500 for a laptop"</div></div></div>
-          <div style="background:var(--surface);border-radius:10px;padding:.9rem;display:flex;gap:.75rem;align-items:flex-start"><div style="font-size:1.2rem;font-weight:900;color:var(--accent2);min-width:28px">M</div><div><div style="font-weight:700;font-size:.88rem">Measurable</div><div style="font-size:.78rem;color:var(--muted)">Attach a dollar amount and a deadline</div></div></div>
-          <div style="background:var(--surface);border-radius:10px;padding:.9rem;display:flex;gap:.75rem;align-items:flex-start"><div style="font-size:1.2rem;font-weight:900;color:var(--success);min-width:28px">A</div><div><div style="font-weight:700;font-size:.88rem">Achievable</div><div style="font-size:.78rem;color:var(--muted)">Stretch yourself but stay realistic with your income</div></div></div>
-          <div style="background:var(--surface);border-radius:10px;padding:.9rem;display:flex;gap:.75rem;align-items:flex-start"><div style="font-size:1.2rem;font-weight:900;color:var(--accent3);min-width:28px">R</div><div><div style="font-weight:700;font-size:.88rem">Relevant</div><div style="font-size:.78rem;color:var(--muted)">It should align with your bigger life plans</div></div></div>
-          <div style="background:var(--surface);border-radius:10px;padding:.9rem;display:flex;gap:.75rem;align-items:flex-start"><div style="font-size:1.2rem;font-weight:900;color:var(--danger);min-width:28px">T</div><div><div style="font-weight:700;font-size:.88rem">Time-Bound</div><div style="font-size:.78rem;color:var(--muted)">Set a specific end date to create urgency</div></div></div>
-        </div>
+        <div class="smart-item"><div class="smart-letter" style="color:var(--accent)">S</div><div><h4>Specific</h4><p>"Save $500 for a laptop" not "save money"</p></div></div>
+        <div class="smart-item"><div class="smart-letter" style="color:var(--accent2)">M</div><div><h4>Measurable</h4><p>Attach a dollar amount and a deadline</p></div></div>
+        <div class="smart-item"><div class="smart-letter" style="color:var(--success)">A</div><div><h4>Achievable</h4><p>Stretch yourself but stay realistic</p></div></div>
+        <div class="smart-item"><div class="smart-letter" style="color:var(--accent3)">R</div><div><h4>Relevant</h4><p>Aligns with your bigger life plans</p></div></div>
+        <div class="smart-item"><div class="smart-letter" style="color:var(--danger)">T</div><div><h4>Time-Bound</h4><p>Set a specific end date for urgency</p></div></div>
       </div>
       <div class="card">
         <h3>Goal Timeline Calculator</h3>
         <div class="fin-input">
           <label>Goal name</label><input type="text" id="goal-name" placeholder="e.g. New laptop"/>
-          <label>Target amount ($)</label><input type="number" id="goal-target" placeholder="e.g. 800" oninput="updateGoal()"/>
-          <label>Monthly savings toward this ($)</label><input type="number" id="goal-monthly" placeholder="e.g. 100" oninput="updateGoal()"/>
+          <label>Target amount ($)</label><input type="number" inputmode="numeric" id="goal-target" placeholder="e.g. 800" oninput="updateGoal()"/>
+          <label>Monthly savings toward this ($)</label><input type="number" inputmode="numeric" id="goal-monthly" placeholder="e.g. 100" oninput="updateGoal()"/>
         </div>
-        <div class="result-box">
-          <div class="big" id="goal-months">—</div>
-          <div class="sub" id="goal-sub">Enter values above</div>
-        </div>
-        <div style="margin-top:1.5rem">
-          <h3 style="margin-bottom:.75rem">Example Goals</h3>
+        <div class="result-box"><div class="big" id="goal-months">—</div><div class="sub" id="goal-sub">Enter values above</div></div>
+        <div style="margin-top:1.1rem">
           <div class="goal-card">
             <div class="goal-top"><h4>🎮 Gaming PC</h4><span class="goal-tag" style="background:rgba(16,185,129,.15);color:var(--success)">Short-term</span></div>
             <div class="goal-nums"><span>$0 saved</span><span>Goal: $900</span></div>
@@ -561,87 +677,81 @@
     </div>
   </div>
 
-  <!-- ── MODULE: RENTING ── -->
+  <!-- ── RENTING ── -->
   <div id="mod-renting" class="module">
-    <div class="module-header"><button class="back-btn" onclick="closeModule()">← Back</button><h2>🏠 Renting Your First Apartment</h2></div>
+    <div class="module-header"><button class="back-btn" onclick="closeModule()">← Back</button><h2>🏠 Renting Your First Apt</h2></div>
     <div class="two-col">
       <div class="card">
-        <h3>True Monthly Cost Calculator</h3>
-        <p style="color:var(--muted);font-size:.82rem;margin-bottom:1rem;line-height:1.6">Rent is just the start. Enter all costs to see what you'll actually spend each month.</p>
+        <h3>True Monthly Cost</h3>
         <div class="fin-input">
-          <label>Rent ($)</label><input type="number" id="r-rent" placeholder="e.g. 900" oninput="updateRent()"/>
-          <label>Electricity & Gas ($)</label><input type="number" id="r-utils" placeholder="e.g. 80" oninput="updateRent()"/>
-          <label>Internet ($)</label><input type="number" id="r-net" placeholder="e.g. 50" oninput="updateRent()"/>
-          <label>Groceries ($)</label><input type="number" id="r-food" placeholder="e.g. 250" oninput="updateRent()"/>
-          <label>Renters Insurance ($)</label><input type="number" id="r-ins" placeholder="e.g. 15" oninput="updateRent()"/>
-          <label>Transportation ($)</label><input type="number" id="r-trans" placeholder="e.g. 80" oninput="updateRent()"/>
+          <label>Rent ($)</label><input type="number" inputmode="numeric" id="r-rent" placeholder="e.g. 900" oninput="updateRent()"/>
+          <label>Electricity & Gas ($)</label><input type="number" inputmode="numeric" id="r-utils" placeholder="e.g. 80" oninput="updateRent()"/>
+          <label>Internet ($)</label><input type="number" inputmode="numeric" id="r-net" placeholder="e.g. 50" oninput="updateRent()"/>
+          <label>Groceries ($)</label><input type="number" inputmode="numeric" id="r-food" placeholder="e.g. 250" oninput="updateRent()"/>
+          <label>Renters Insurance ($)</label><input type="number" inputmode="numeric" id="r-ins" placeholder="e.g. 15" oninput="updateRent()"/>
+          <label>Transportation ($)</label><input type="number" inputmode="numeric" id="r-trans" placeholder="e.g. 80" oninput="updateRent()"/>
         </div>
         <div class="result-box">
           <div class="big" id="rent-total">$0</div>
           <div class="sub">Total monthly cost</div>
-          <div style="font-size:.85rem;font-weight:600;margin-top:.75rem;color:var(--muted)" id="rent-income-needed"></div>
+          <div style="font-size:.82rem;font-weight:600;margin-top:.6rem;color:var(--muted)" id="rent-income-needed"></div>
         </div>
       </div>
       <div class="card">
         <h3>Cost Breakdown</h3>
-        <div class="chart-wrap" style="height:240px"><canvas id="rentChart"></canvas></div>
-        <div style="margin-top:1.25rem">
-          <h3 style="margin-bottom:.75rem">Lease Checklist</h3>
-          <div class="tip-item"><div class="tip-icon">📋</div><div class="tip-text"><strong>Security deposit</strong>Usually 1–2 months' rent. Get it back by leaving the place clean and undamaged.</div></div>
-          <div class="tip-item"><div class="tip-icon">📅</div><div class="tip-text"><strong>Lease length</strong>Most are 12 months. Breaking early = penalty (often 1–2 months rent).</div></div>
-          <div class="tip-item"><div class="tip-icon">🐾</div><div class="tip-text"><strong>Pet policy</strong>Pet deposits ($200–500) or monthly pet rent ($25–100) are common.</div></div>
-          <div class="tip-item"><div class="tip-icon">📸</div><div class="tip-text"><strong>Move-in photos</strong>Document every scratch and dent before moving in — protects your deposit.</div></div>
+        <div class="chart-wrap"><canvas id="rentChart"></canvas></div>
+        <div style="margin-top:1rem">
+          <div class="tip-item"><div class="tip-icon">📋</div><div class="tip-text"><strong>Security deposit</strong>1–2 months' rent upfront. Get back by leaving the place clean.</div></div>
+          <div class="tip-item"><div class="tip-icon">📅</div><div class="tip-text"><strong>Breaking your lease</strong>Usually costs 1–2 months' rent in penalty fees.</div></div>
+          <div class="tip-item"><div class="tip-icon">📸</div><div class="tip-text"><strong>Move-in photos</strong>Document every scratch before moving in — protects your deposit.</div></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ── MODULE: IDENTITY THEFT ── -->
+  <!-- ── IDENTITY THEFT ── -->
   <div id="mod-idtheft" class="module">
     <div class="module-header"><button class="back-btn" onclick="closeModule()">← Back</button><h2>🪪 Identity Theft & Fraud</h2></div>
     <div class="two-col">
       <div class="card">
-        <h3>Common Scams Targeting Teens</h3>
-        <div class="scam-card"><h4>📧 Phishing Emails/Texts</h4><p>Fake messages from "your bank," "IRS," or "Amazon" asking for your login or SSN. Real companies NEVER ask for this via email or text.</p></div>
-        <div class="scam-card"><h4>💼 Fake Job Offers</h4><p>"Work from home, earn $500/day!" They'll ask for your bank info for "direct deposit" — then drain your account. If it sounds too good to be true, it is.</p></div>
-        <div class="scam-card"><h4>🎮 Gaming & Social Media Scams</h4><p>Free V-Bucks, followers, or gift cards that require your credit card or password. These are always scams.</p></div>
-        <div class="scam-card"><h4>💸 Scholarship Scams</h4><p>"You've won a scholarship! Just pay a small processing fee." Legitimate scholarships never charge you money to receive money.</p></div>
-        <div class="scam-card"><h4>📱 SIM Swapping</h4><p>Scammers convince your carrier to transfer your phone number to their SIM, bypassing 2FA. Use an authenticator app instead of SMS for important accounts.</p></div>
+        <h3>Scams Targeting Teens</h3>
+        <div class="scam-card"><h4>📧 Phishing</h4><p>Fake emails/texts from "your bank" or "IRS" asking for your SSN or login. Real companies never ask via text.</p></div>
+        <div class="scam-card"><h4>💼 Fake Job Offers</h4><p>"Earn $500/day from home!" They ask for bank info for "direct deposit" — then drain your account.</p></div>
+        <div class="scam-card"><h4>🎮 Gaming Scams</h4><p>Free V-Bucks or gift cards requiring your credit card or password. Always a scam.</p></div>
+        <div class="scam-card"><h4>💸 Scholarship Scams</h4><p>"You won! Pay a small fee to claim." Legitimate scholarships never charge you money.</p></div>
+        <div class="scam-card"><h4>📱 SIM Swapping</h4><p>Scammers transfer your phone number to their SIM, bypassing 2FA. Use an authenticator app.</p></div>
       </div>
       <div class="card">
-        <h3>Your Protection Checklist</h3>
-        <p style="color:var(--muted);font-size:.82rem;margin-bottom:1rem">Tap each item to mark it done. Track your protection score!</p>
+        <h3>Protection Checklist</h3>
         <div class="check-progress"><div class="check-progress-fill" id="check-fill" style="width:0%"></div></div>
         <div id="id-checklist"></div>
-        <div style="margin-top:1.25rem">
-          <h3 style="margin-bottom:.75rem">If Your Identity Is Stolen</h3>
-          <div style="font-size:.82rem;color:var(--muted);line-height:1.8;background:var(--surface);border-radius:10px;padding:1rem">
-            <div>1️⃣ <strong style="color:var(--text)">Freeze your credit</strong> at all 3 bureaus (Equifax, Experian, TransUnion) — free and instant at AnnualCreditReport.com</div>
-            <div>2️⃣ <strong style="color:var(--text)">File an FTC report</strong> at IdentityTheft.gov — creates a recovery plan</div>
-            <div>3️⃣ <strong style="color:var(--text)">Change all passwords</strong> starting with email and banking</div>
-            <div>4️⃣ <strong style="color:var(--text)">Alert your bank</strong> to watch for fraudulent transactions</div>
-            <div>5️⃣ <strong style="color:var(--text)">File a police report</strong> if needed for disputed accounts</div>
+        <div style="margin-top:1rem">
+          <h3 style="margin-bottom:.75rem">If Stolen — Act Fast</h3>
+          <div style="font-size:.78rem;color:var(--muted);line-height:2;background:var(--surface);border-radius:10px;padding:.9rem">
+            <div>1️⃣ <strong style="color:var(--text)">Freeze your credit</strong> at all 3 bureaus — free at AnnualCreditReport.com</div>
+            <div>2️⃣ <strong style="color:var(--text)">File FTC report</strong> at IdentityTheft.gov</div>
+            <div>3️⃣ <strong style="color:var(--text)">Change all passwords</strong> starting with email & banking</div>
+            <div>4️⃣ <strong style="color:var(--text)">Alert your bank</strong> to watch for fraud</div>
           </div>
         </div>
       </div>
     </div>
   </div>
-
 </section>
 
 <!-- ═══ QUIZ ═══ -->
 <div id="quiz-section">
   <div class="quiz-wrap">
-    <div class="section-header reveal" style="margin-bottom:2.5rem">
+    <div class="section-header reveal" style="margin-bottom:2rem">
       <div class="section-tag">Test Yourself</div>
       <h2>Financial Literacy Quiz</h2>
-      <p>20 questions covering all 12 modules. See how money-smart you really are.</p>
+      <p>20 questions across all 12 modules.</p>
     </div>
     <div id="quiz-container">
       <div class="quiz-progress">
-        <span id="q-counter" style="font-size:.8rem;color:var(--muted);white-space:nowrap">Question 1 of 20</span>
+        <span id="q-counter" style="font-size:.75rem;color:var(--muted);white-space:nowrap">1 of 20</span>
         <div class="progress-bar"><div class="progress-fill" id="q-progress" style="width:5%"></div></div>
-        <span id="q-score-live" style="font-size:.8rem;color:var(--accent);white-space:nowrap">Score: 0</span>
+        <span id="q-score-live" style="font-size:.75rem;color:var(--accent);white-space:nowrap">Score: 0</span>
       </div>
       <div class="quiz-q" id="q-text"></div>
       <div class="quiz-options" id="q-options"></div>
@@ -650,7 +760,7 @@
     </div>
     <div id="quiz-result" style="display:none" class="quiz-score">
       <div class="big" id="final-score"></div>
-      <p id="final-msg"></p>
+      <p id="final-msg" style="color:var(--muted);margin-top:.5rem"></p>
       <button class="quiz-restart" onclick="restartQuiz()">Retake Quiz</button>
     </div>
   </div>
@@ -664,22 +774,22 @@
     <p>Quick definitions for terms that show up in real life.</p>
   </div>
   <div class="gloss-grid reveal">
-    <div class="gloss-card"><h4>APR</h4><p>Annual Percentage Rate — the yearly cost of borrowing. Always check before taking a loan or credit card.</p></div>
-    <div class="gloss-card"><h4>APY</h4><p>Annual Percentage Yield — how much you EARN on savings, including compounding. Higher = better.</p></div>
-    <div class="gloss-card"><h4>Net Worth</h4><p>Assets minus liabilities. A positive and growing net worth is the goal.</p></div>
+    <div class="gloss-card"><h4>APR</h4><p>Annual Percentage Rate — yearly cost of borrowing. Always check before taking a loan or card.</p></div>
+    <div class="gloss-card"><h4>APY</h4><p>Annual Percentage Yield — how much you EARN on savings including compounding. Higher = better.</p></div>
+    <div class="gloss-card"><h4>Net Worth</h4><p>Assets minus liabilities. Growing net worth is the goal of personal finance.</p></div>
     <div class="gloss-card"><h4>Compound Interest</h4><p>Earning interest on your interest. Over decades, turns small savings into large wealth.</p></div>
     <div class="gloss-card"><h4>Credit Utilization</h4><p>How much of your credit limit you're using. Keep under 30% to protect your score.</p></div>
-    <div class="gloss-card"><h4>FICA</h4><p>Federal Insurance Contributions Act — Social Security (6.2%) + Medicare (1.45%) taken from every paycheck.</p></div>
-    <div class="gloss-card"><h4>Deductible</h4><p>What you pay out of pocket before insurance covers costs. Higher deductible = lower monthly premium.</p></div>
-    <div class="gloss-card"><h4>Emergency Fund</h4><p>3–6 months of expenses in cash savings. Your first financial priority before investing.</p></div>
-    <div class="gloss-card"><h4>Debt-to-Income Ratio</h4><p>Monthly debt payments ÷ monthly gross income. Lenders want this under 43%.</p></div>
-    <div class="gloss-card"><h4>Index Fund</h4><p>Low-cost investment tracking the whole market. Historically returns ~7–10%/year. Best starting investment.</p></div>
-    <div class="gloss-card"><h4>FDIC Insurance</h4><p>Government protection of your bank deposits up to $250,000 per bank. Applies to all US banks.</p></div>
-    <div class="gloss-card"><h4>Gross vs Net Income</h4><p>Gross = what you earn before taxes. Net = what hits your bank. Always budget with net.</p></div>
-    <div class="gloss-card"><h4>Security Deposit</h4><p>Money held by a landlord (usually 1–2 months' rent) to cover potential damages. Returned when you move out clean.</p></div>
-    <div class="gloss-card"><h4>Inflation</h4><p>Rising cost of goods over time (~3%/year). Cash loses value; investing outpaces inflation.</p></div>
-    <div class="gloss-card"><h4>W-2 vs 1099</h4><p>W-2 = employee (taxes withheld). 1099 = freelancer/contractor (you pay your own taxes quarterly).</p></div>
-    <div class="gloss-card"><h4>Phishing</h4><p>Scam emails/texts pretending to be trusted companies to steal your personal info. Never click suspicious links.</p></div>
+    <div class="gloss-card"><h4>FICA</h4><p>Federal Insurance Contributions Act — Social Security (6.2%) + Medicare (1.45%) from every paycheck.</p></div>
+    <div class="gloss-card"><h4>Deductible</h4><p>What you pay out of pocket before insurance covers costs. Higher deductible = lower premium.</p></div>
+    <div class="gloss-card"><h4>Emergency Fund</h4><p>3–6 months of expenses in cash. Your #1 financial priority before investing.</p></div>
+    <div class="gloss-card"><h4>Debt-to-Income</h4><p>Monthly debt ÷ monthly gross income. Lenders want this under 43%.</p></div>
+    <div class="gloss-card"><h4>Index Fund</h4><p>Low-cost investment tracking the whole market. Best starting investment — ~7–10%/year historically.</p></div>
+    <div class="gloss-card"><h4>FDIC Insurance</h4><p>Government protection of bank deposits up to $250,000 per bank.</p></div>
+    <div class="gloss-card"><h4>Gross vs Net</h4><p>Gross = earned before taxes. Net = what hits your bank. Always budget with net.</p></div>
+    <div class="gloss-card"><h4>Security Deposit</h4><p>1–2 months' rent held by landlord. Returned if you leave with no damage.</p></div>
+    <div class="gloss-card"><h4>Inflation</h4><p>Rising cost of goods over time (~3%/yr). Cash loses value; investing outpaces it.</p></div>
+    <div class="gloss-card"><h4>W-2 vs 1099</h4><p>W-2 = employee (taxes withheld). 1099 = freelancer (you pay taxes yourself).</p></div>
+    <div class="gloss-card"><h4>Phishing</h4><p>Scam messages pretending to be trusted sources to steal your info. Never click suspicious links.</p></div>
   </div>
 </section>
 
@@ -688,505 +798,310 @@
 </footer>
 
 <script>
-// ══════════════════════════════════════════════
-// MODULE OPEN/CLOSE
-// ══════════════════════════════════════════════
-let chartInstances = {};
-
-function openModule(id) {
-  document.getElementById('topics-grid').style.display = 'none';
-  document.getElementById('mod-' + id).classList.add('active');
-  window.scrollTo({top: document.getElementById('topics').offsetTop - 80, behavior: 'smooth'});
-  const inits = {budgeting: initBudgetChart, compound: initCompoundChart, credit: initCreditChart,
-    taxes: initTaxChart, banking: initBankChart, paycheck: initPaycheckChart,
-    needswants: initNWModule, insurance: initInsuranceChart, debt: initDebtChart, renting: initRentChart};
-  if (inits[id]) inits[id]();
+// ══ NAV ══
+function toggleMenu(){
+  document.getElementById('hamburger').classList.toggle('open');
+  document.getElementById('mobile-menu').classList.toggle('open');
 }
-
-function closeModule() {
-  document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
-  document.getElementById('topics-grid').style.display = 'grid';
+function closeMenu(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobile-menu').classList.remove('open');
 }
+document.addEventListener('click', e => {
+  if(!e.target.closest('nav') && !e.target.closest('.mobile-menu')) closeMenu();
+});
 
-function makeChart(id, config) {
-  if (chartInstances[id]) { chartInstances[id].destroy(); }
-  const ctx = document.getElementById(id).getContext('2d');
-  chartInstances[id] = new Chart(ctx, config);
+// ══ MODULES ══
+let chartInstances={};
+function openModule(id){
+  document.getElementById('topics-grid').style.display='none';
+  document.getElementById('mod-'+id).classList.add('active');
+  window.scrollTo({top:document.getElementById('topics').offsetTop-70,behavior:'smooth'});
+  const init={budgeting:initBudgetChart,compound:initCompoundChart,credit:initCreditChart,taxes:initTaxChart,banking:initBankChart,paycheck:initPaycheckChart,needswants:initNWModule,insurance:initInsuranceChart,debt:initDebtChart,renting:initRentChart};
+  if(init[id]) init[id]();
+}
+function closeModule(){
+  document.querySelectorAll('.module').forEach(m=>m.classList.remove('active'));
+  document.getElementById('topics-grid').style.display='grid';
+  window.scrollTo({top:document.getElementById('topics').offsetTop-70,behavior:'smooth'});
+}
+function makeChart(id,config){
+  if(chartInstances[id]) chartInstances[id].destroy();
+  chartInstances[id]=new Chart(document.getElementById(id).getContext('2d'),config);
   return chartInstances[id];
 }
 
-const DARK_OPTS = {
-  plugins: { legend: { labels: { color: '#e2e8f0', padding: 12 } } },
-  scales: {
-    x: { ticks: { color: '#64748b' }, grid: { color: '#1e2d45' } },
-    y: { ticks: { color: '#64748b', callback: v => '$' + (v >= 1000 ? (v/1000).toFixed(0)+'K' : v) }, grid: { color: '#1e2d45' } }
-  }
-};
-
-// ══════════════════════════════════════════════
-// BUDGETING
-// ══════════════════════════════════════════════
-function updateBudget() {
-  const inc = parseFloat(document.getElementById('income-input').value) || 0;
-  document.getElementById('needs-amt').textContent = '$' + (inc*.5).toFixed(0);
-  document.getElementById('wants-amt').textContent = '$' + (inc*.3).toFixed(0);
-  document.getElementById('save-amt').textContent  = '$' + (inc*.2).toFixed(0);
-  if (chartInstances['budgetChart']) {
-    chartInstances['budgetChart'].data.datasets[0].data = [inc*.5, inc*.3, inc*.2];
-    chartInstances['budgetChart'].update();
-  }
+// ══ BUDGETING ══
+function updateBudget(){
+  const inc=parseFloat(document.getElementById('income-input').value)||0;
+  document.getElementById('needs-amt').textContent='$'+(inc*.5).toFixed(0);
+  document.getElementById('wants-amt').textContent='$'+(inc*.3).toFixed(0);
+  document.getElementById('save-amt').textContent='$'+(inc*.2).toFixed(0);
+  if(chartInstances['budgetChart']){chartInstances['budgetChart'].data.datasets[0].data=[inc*.5,inc*.3,inc*.2];chartInstances['budgetChart'].update();}
+}
+function initBudgetChart(){
+  makeChart('budgetChart',{type:'doughnut',data:{labels:['Needs 50%','Wants 30%','Savings 20%'],datasets:[{data:[50,30,20],backgroundColor:['rgba(16,185,129,.8)','rgba(108,99,255,.8)','rgba(245,158,11,.8)'],borderColor:'#1a2235',borderWidth:3,hoverOffset:8}]},options:{plugins:{legend:{labels:{color:'#e2e8f0',padding:12,font:{size:11}}}},cutout:'65%'}});
 }
 
-function initBudgetChart() {
-  makeChart('budgetChart', {
-    type: 'doughnut',
-    data: { labels: ['Needs 50%','Wants 30%','Savings 20%'],
-      datasets: [{ data:[50,30,20], backgroundColor:['rgba(16,185,129,.8)','rgba(108,99,255,.8)','rgba(245,158,11,.8)'], borderColor:'#1a2235', borderWidth:3, hoverOffset:8 }] },
-    options: { plugins:{ legend:{ labels:{ color:'#e2e8f0', padding:16 } } }, cutout:'65%' }
-  });
-}
-
-// ══════════════════════════════════════════════
-// COMPOUND INTEREST
-// ══════════════════════════════════════════════
-function calcFV(monthly, rate, years) {
-  const r = (rate/100)/12, n = years*12;
-  return monthly * ((Math.pow(1+r,n)-1)/r);
-}
-
-function updateCompound() {
-  const m = parseFloat(document.getElementById('s1').value);
-  const r = parseFloat(document.getElementById('s2').value);
-  const y = parseInt(document.getElementById('s3').value);
-  document.getElementById('s-monthly').textContent = '$'+m;
-  document.getElementById('s-rate').textContent    = r+'%';
-  document.getElementById('s-years').textContent   = y;
-  const total = calcFV(m,r,y), invested = m*y*12, gains = total-invested;
-  document.getElementById('c-total').textContent    = '$'+Math.round(total).toLocaleString();
-  document.getElementById('c-invested').textContent = '$'+Math.round(invested).toLocaleString();
-  document.getElementById('c-gains').textContent    = '$'+Math.round(gains).toLocaleString();
-  document.getElementById('c-mult').textContent     = (total/invested).toFixed(1)+'x';
-  if (chartInstances['compoundChart']) {
-    const labels=[], vals=[], princ=[];
-    for (let i=1;i<=y;i++) { labels.push('Yr '+i); vals.push(Math.round(calcFV(m,r,i))); princ.push(m*12*i); }
-    chartInstances['compoundChart'].data.labels = labels;
-    chartInstances['compoundChart'].data.datasets[0].data = vals;
-    chartInstances['compoundChart'].data.datasets[1].data = princ;
+// ══ COMPOUND ══
+function calcFV(m,r,y){const rate=(r/100)/12,n=y*12;return m*((Math.pow(1+rate,n)-1)/rate);}
+function updateCompound(){
+  const m=parseFloat(document.getElementById('s1').value),r=parseFloat(document.getElementById('s2').value),y=parseInt(document.getElementById('s3').value);
+  document.getElementById('s-monthly').textContent='$'+m;
+  document.getElementById('s-rate').textContent=r+'%';
+  document.getElementById('s-years').textContent=y;
+  const total=calcFV(m,r,y),invested=m*y*12,gains=total-invested;
+  document.getElementById('c-total').textContent='$'+Math.round(total).toLocaleString();
+  document.getElementById('c-invested').textContent='$'+Math.round(invested).toLocaleString();
+  document.getElementById('c-gains').textContent='$'+Math.round(gains).toLocaleString();
+  document.getElementById('c-mult').textContent=(total/invested).toFixed(1)+'x';
+  if(chartInstances['compoundChart']){
+    const labels=[],vals=[],princ=[];
+    for(let i=1;i<=y;i++){labels.push('Yr '+i);vals.push(Math.round(calcFV(m,r,i)));princ.push(m*12*i);}
+    chartInstances['compoundChart'].data.labels=labels;
+    chartInstances['compoundChart'].data.datasets[0].data=vals;
+    chartInstances['compoundChart'].data.datasets[1].data=princ;
     chartInstances['compoundChart'].update();
   }
 }
-
-function initCompoundChart() {
-  const ctx = document.getElementById('compoundChart').getContext('2d');
-  const grad = ctx.createLinearGradient(0,0,0,380);
-  grad.addColorStop(0,'rgba(0,212,170,.3)'); grad.addColorStop(1,'rgba(0,212,170,0)');
-  if (chartInstances['compoundChart']) chartInstances['compoundChart'].destroy();
-  chartInstances['compoundChart'] = new Chart(ctx, {
-    type:'line',
-    data:{ labels:[], datasets:[
-      { label:'Total Value', data:[], fill:true, backgroundColor:grad, borderColor:'#00d4aa', borderWidth:2.5, pointRadius:0, tension:.4 },
-      { label:'Amount Invested', data:[], fill:false, borderColor:'#6c63ff', borderWidth:2, borderDash:[5,4], pointRadius:0, tension:.4 }
-    ]},
-    options:{ plugins:{ legend:{ labels:{ color:'#e2e8f0' } } }, scales:{ x:{ ticks:{ color:'#64748b', maxTicksLimit:10 }, grid:{ color:'#1e2d45' } }, y:{ ticks:{ color:'#64748b', callback:v=>'$'+(v>=1000?(v/1000).toFixed(0)+'K':v) }, grid:{ color:'#1e2d45' } } } }
-  });
+function initCompoundChart(){
+  const ctx=document.getElementById('compoundChart').getContext('2d');
+  const g=ctx.createLinearGradient(0,0,0,300);g.addColorStop(0,'rgba(0,212,170,.3)');g.addColorStop(1,'rgba(0,212,170,0)');
+  if(chartInstances['compoundChart']) chartInstances['compoundChart'].destroy();
+  chartInstances['compoundChart']=new Chart(ctx,{type:'line',data:{labels:[],datasets:[{label:'Total Value',data:[],fill:true,backgroundColor:g,borderColor:'#00d4aa',borderWidth:2.5,pointRadius:0,tension:.4},{label:'Amount Invested',data:[],fill:false,borderColor:'#6c63ff',borderWidth:2,borderDash:[5,4],pointRadius:0,tension:.4}]},options:{plugins:{legend:{labels:{color:'#e2e8f0',font:{size:11}}}},scales:{x:{ticks:{color:'#64748b',maxTicksLimit:8,font:{size:10}},grid:{color:'#1e2d45'}},y:{ticks:{color:'#64748b',callback:v=>'$'+(v>=1000?(v/1000).toFixed(0)+'K':v),font:{size:10}},grid:{color:'#1e2d45'}}}}});
   updateCompound();
 }
 
-// ══════════════════════════════════════════════
-// CREDIT
-// ══════════════════════════════════════════════
-function initCreditChart() {
-  makeChart('creditChart', {
-    type:'doughnut',
-    data:{ labels:['Payment History (35%)','Credit Utilization (30%)','Length of History (15%)','Credit Mix (10%)','New Credit (10%)'],
-      datasets:[{ data:[35,30,15,10,10], backgroundColor:['#10b981','#6c63ff','#f59e0b','#00d4aa','#ef4444'], borderColor:'#1a2235', borderWidth:3, hoverOffset:8 }] },
-    options:{ plugins:{ legend:{ position:'bottom', labels:{ color:'#e2e8f0', padding:10, font:{ size:11 } } } }, cutout:'60%' }
-  });
+// ══ CREDIT ══
+function initCreditChart(){
+  makeChart('creditChart',{type:'doughnut',data:{labels:['Payment History (35%)','Utilization (30%)','History Length (15%)','Credit Mix (10%)','New Credit (10%)'],datasets:[{data:[35,30,15,10,10],backgroundColor:['#10b981','#6c63ff','#f59e0b','#00d4aa','#ef4444'],borderColor:'#1a2235',borderWidth:3,hoverOffset:8}]},options:{plugins:{legend:{position:'bottom',labels:{color:'#e2e8f0',padding:8,font:{size:10}}}},cutout:'60%'}});
 }
 
-// ══════════════════════════════════════════════
-// TAXES
-// ══════════════════════════════════════════════
-function calcTax(gross) {
-  const taxable = Math.max(0, gross-14600);
-  const brackets = [{rate:.10,max:11600},{rate:.12,max:47150},{rate:.22,max:100525},{rate:.24,max:191950},{rate:.32,max:Infinity}];
-  let tax=0,prev=0;
-  for (const b of brackets) { if(taxable<=prev)break; tax+=(Math.min(taxable,b.max)-prev)*b.rate; prev=b.max; }
-  return tax;
+// ══ TAXES ══
+function calcTax(gross){
+  const taxable=Math.max(0,gross-14600);
+  const b=[{r:.10,m:11600},{r:.12,m:47150},{r:.22,m:100525},{r:.24,m:191950},{r:.32,m:Infinity}];
+  let tax=0,prev=0;for(const x of b){if(taxable<=prev)break;tax+=(Math.min(taxable,x.m)-prev)*x.r;prev=x.m;}return tax;
+}
+function updateTax(){
+  const gross=parseFloat(document.getElementById('tax-income').value)||0;
+  const tax=calcTax(gross),net=gross-tax,eff=gross>0?(tax/gross*100).toFixed(1):0;
+  document.getElementById('tax-owed').textContent='$'+Math.round(tax).toLocaleString();
+  document.getElementById('eff-rate').textContent=gross>0?`Effective: ${eff}% · Take-home: $${Math.round(net).toLocaleString()}`:'Enter income above';
+  if(chartInstances['taxChart']){chartInstances['taxChart'].data.datasets[0].data=[Math.round(tax),Math.round(net)];chartInstances['taxChart'].update();}
+}
+function initTaxChart(){
+  makeChart('taxChart',{type:'bar',data:{labels:['Tax Owed','Take-Home'],datasets:[{data:[0,0],backgroundColor:['rgba(239,68,68,.7)','rgba(0,212,170,.7)'],borderRadius:8,borderSkipped:false}]},options:{plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#64748b',font:{size:11}},grid:{color:'#1e2d45'}},y:{ticks:{color:'#64748b',callback:v=>'$'+(v>=1000?(v/1000).toFixed(0)+'K':v),font:{size:10}},grid:{color:'#1e2d45'}}}}});
 }
 
-function updateTax() {
-  const gross = parseFloat(document.getElementById('tax-income').value)||0;
-  const tax = calcTax(gross), net = gross-tax, eff = gross>0?(tax/gross*100).toFixed(1):0;
-  document.getElementById('tax-owed').textContent = '$'+Math.round(tax).toLocaleString();
-  document.getElementById('eff-rate').textContent = gross>0?`Effective rate: ${eff}% · Take-home: $${Math.round(net).toLocaleString()}`:'Enter income above';
-  if (chartInstances['taxChart']) {
-    chartInstances['taxChart'].data.datasets[0].data = [Math.round(tax), Math.round(net)];
-    chartInstances['taxChart'].update();
+// ══ BANKING ══
+function updateBank(){
+  const bal=parseFloat(document.getElementById('bank-balance').value)||0,apy=parseFloat(document.getElementById('bank-apy').value)||0,yrs=parseInt(document.getElementById('bank-years').value)||0;
+  if(!bal||!apy||!yrs)return;
+  const final=bal*Math.pow(1+(apy/100),yrs),earned=final-bal;
+  document.getElementById('bank-result').textContent='$'+Math.round(final).toLocaleString();
+  document.getElementById('bank-sub').textContent='Earned $'+Math.round(earned).toLocaleString()+' in interest';
+  if(chartInstances['bankChart']){
+    const labels=[],vals=[];
+    for(let i=0;i<=yrs;i++){labels.push('Yr '+i);vals.push(Math.round(bal*Math.pow(1+(apy/100),i)));}
+    chartInstances['bankChart'].data.labels=labels;chartInstances['bankChart'].data.datasets[0].data=vals;chartInstances['bankChart'].update();
   }
 }
-
-function initTaxChart() {
-  makeChart('taxChart', {
-    type:'bar', data:{ labels:['Tax Owed','Take-Home Pay'], datasets:[{ data:[0,0], backgroundColor:['rgba(239,68,68,.7)','rgba(0,212,170,.7)'], borderRadius:8, borderSkipped:false }] },
-    options:{ plugins:{ legend:{ display:false } }, scales:{ x:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e2d45' } }, y:{ ticks:{ color:'#64748b', callback:v=>'$'+(v>=1000?(v/1000).toFixed(0)+'K':v) }, grid:{ color:'#1e2d45' } } } }
-  });
+function initBankChart(){
+  const ctx=document.getElementById('bankChart').getContext('2d');
+  const g=ctx.createLinearGradient(0,0,0,200);g.addColorStop(0,'rgba(108,99,255,.35)');g.addColorStop(1,'rgba(108,99,255,0)');
+  if(chartInstances['bankChart']) chartInstances['bankChart'].destroy();
+  chartInstances['bankChart']=new Chart(ctx,{type:'line',data:{labels:[],datasets:[{label:'Savings Growth',data:[],fill:true,backgroundColor:g,borderColor:'#6c63ff',borderWidth:2.5,pointRadius:0,tension:.4}]},options:{plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#64748b',font:{size:10}},grid:{color:'#1e2d45'}},y:{ticks:{color:'#64748b',callback:v=>'$'+(v>=1000?(v/1000).toFixed(0)+'K':v),font:{size:10}},grid:{color:'#1e2d45'}}}}});
 }
 
-// ══════════════════════════════════════════════
-// BANKING
-// ══════════════════════════════════════════════
-function updateBank() {
-  const bal   = parseFloat(document.getElementById('bank-balance').value)||0;
-  const apy   = parseFloat(document.getElementById('bank-apy').value)||0;
-  const years = parseInt(document.getElementById('bank-years').value)||0;
-  if (!bal||!apy||!years) return;
-  const final = bal * Math.pow(1+(apy/100), years);
-  const earned = final - bal;
-  document.getElementById('bank-result').textContent = '$'+Math.round(final).toLocaleString();
-  document.getElementById('bank-sub').textContent = `Earned $${Math.round(earned).toLocaleString()} in interest`;
-  if (chartInstances['bankChart']) {
-    const labels=[], vals=[];
-    for (let i=0;i<=years;i++) { labels.push('Yr '+i); vals.push(Math.round(bal*Math.pow(1+(apy/100),i))); }
-    chartInstances['bankChart'].data.labels = labels;
-    chartInstances['bankChart'].data.datasets[0].data = vals;
-    chartInstances['bankChart'].update();
-  }
+// ══ PAYCHECK ══
+function updatePaycheck(){
+  const wage=parseFloat(document.getElementById('py-wage').value)||0,hours=parseFloat(document.getElementById('py-hours').value)||0;
+  const exempt=document.getElementById('py-status').value==='exempt';
+  const gross=wage*hours,ss=gross*.062,med=gross*.0145,fed=exempt?0:Math.max(0,calcTax(gross*26))/26,net=gross-ss-med-fed;
+  const f=n=>'$'+n.toFixed(2);
+  document.getElementById('ps-gross').textContent=f(gross);document.getElementById('ps-fed').textContent='-'+f(fed);
+  document.getElementById('ps-ss').textContent='-'+f(ss);document.getElementById('ps-med').textContent='-'+f(med);document.getElementById('ps-net').textContent=f(net);
+  if(chartInstances['paycheckChart']&&gross>0){chartInstances['paycheckChart'].data.datasets[0].data=[Math.round(net),Math.round(fed),Math.round(ss),Math.round(med)];chartInstances['paycheckChart'].update();}
 }
-
-function initBankChart() {
-  const ctx = document.getElementById('bankChart').getContext('2d');
-  const grad = ctx.createLinearGradient(0,0,0,200);
-  grad.addColorStop(0,'rgba(108,99,255,.35)'); grad.addColorStop(1,'rgba(108,99,255,0)');
-  if (chartInstances['bankChart']) chartInstances['bankChart'].destroy();
-  chartInstances['bankChart'] = new Chart(ctx, {
-    type:'line', data:{ labels:[], datasets:[{ label:'Savings Growth', data:[], fill:true, backgroundColor:grad, borderColor:'#6c63ff', borderWidth:2.5, pointRadius:0, tension:.4 }] },
-    options:{ plugins:{ legend:{ display:false } }, scales:{ x:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e2d45' } }, y:{ ticks:{ color:'#64748b', callback:v=>'$'+(v>=1000?(v/1000).toFixed(0)+'K':v) }, grid:{ color:'#1e2d45' } } } }
-  });
-}
-
-// ══════════════════════════════════════════════
-// PAYCHECK
-// ══════════════════════════════════════════════
-function updatePaycheck() {
-  const wage  = parseFloat(document.getElementById('py-wage').value)||0;
-  const hours = parseFloat(document.getElementById('py-hours').value)||0;
-  const exempt = document.getElementById('py-status').value === 'exempt';
-  const gross = wage * hours;
-  const ss    = gross * 0.062;
-  const med   = gross * 0.0145;
-  const annualized = gross * (52/(hours>0?hours/2:1));
-  const fed   = exempt ? 0 : Math.max(0, calcTax(gross * 26)) / 26;
-  const net   = gross - ss - med - fed;
-  const fmt = n => '$'+n.toFixed(2);
-  document.getElementById('ps-gross').textContent = fmt(gross);
-  document.getElementById('ps-fed').textContent   = '-'+fmt(fed);
-  document.getElementById('ps-ss').textContent    = '-'+fmt(ss);
-  document.getElementById('ps-med').textContent   = '-'+fmt(med);
-  document.getElementById('ps-net').textContent   = fmt(net);
-  if (chartInstances['paycheckChart'] && gross > 0) {
-    chartInstances['paycheckChart'].data.datasets[0].data = [Math.round(net), Math.round(fed), Math.round(ss), Math.round(med)];
-    chartInstances['paycheckChart'].update();
-  }
-}
-
-function initPaycheckChart() {
-  makeChart('paycheckChart', {
-    type:'doughnut',
-    data:{ labels:['Net Pay','Federal Income Tax','Social Security (6.2%)','Medicare (1.45%)'],
-      datasets:[{ data:[80,10,6,2], backgroundColor:['#00d4aa','#ef4444','#6c63ff','#f59e0b'], borderColor:'#1a2235', borderWidth:3, hoverOffset:8 }] },
-    options:{ plugins:{ legend:{ position:'bottom', labels:{ color:'#e2e8f0', padding:8, font:{ size:11 } } } }, cutout:'60%' }
-  });
+function initPaycheckChart(){
+  makeChart('paycheckChart',{type:'doughnut',data:{labels:['Net Pay','Federal Tax','Social Security','Medicare'],datasets:[{data:[80,10,6,2],backgroundColor:['#00d4aa','#ef4444','#6c63ff','#f59e0b'],borderColor:'#1a2235',borderWidth:3,hoverOffset:8}]},options:{plugins:{legend:{position:'bottom',labels:{color:'#e2e8f0',padding:8,font:{size:10}}}},cutout:'60%'}});
   updatePaycheck();
 }
 
-// ══════════════════════════════════════════════
-// NEEDS VS WANTS
-// ══════════════════════════════════════════════
-const nwItems = [
-  { name:'Rent/Housing', amt:800, hint:'Shelter is a basic human need' },
-  { name:'Groceries', amt:250, hint:'Food is a need; eating out is a want' },
-  { name:'Electricity & Water', amt:80, hint:'Basic utilities are needs' },
-  { name:'Netflix Subscription', amt:18, hint:'Entertainment is a want' },
-  { name:'Phone Plan', amt:45, hint:'Basic phone is a need; upgrades may not be' },
-  { name:'Gym Membership', amt:40, hint:'Health matters, but this is usually a want' },
-  { name:'Car Insurance', amt:90, hint:'Required by law to drive = need' },
-  { name:'Dining Out', amt:120, hint:'Convenience food is a want' },
-  { name:'Gas/Transit', amt:70, hint:'Transportation to work = need' },
-  { name:'Video Games', amt:60, hint:'Entertainment = want' },
-  { name:'Clothing (basics)', amt:50, hint:'Basic clothing is a need; fashion is a want' },
-  { name:'Concert Tickets', amt:75, hint:'Fun experiences = want' },
+// ══ NEEDS VS WANTS ══
+const nwItems=[
+  {name:'Rent/Housing',amt:800},{name:'Groceries',amt:250},{name:'Electricity & Water',amt:80},
+  {name:'Netflix',amt:18},{name:'Phone Plan',amt:45},{name:'Gym Membership',amt:40},
+  {name:'Car Insurance',amt:90},{name:'Dining Out',amt:120},{name:'Gas/Transit',amt:70},
+  {name:'Video Games',amt:60},{name:'Clothing (basics)',amt:50},{name:'Concert Tickets',amt:75},
 ];
-const nwState = {};
-
-function initNWModule() {
-  const list = document.getElementById('nw-list');
-  list.innerHTML = '';
-  nwItems.forEach((item, i) => {
-    nwState[i] = nwState[i] || null;
-    const div = document.createElement('div');
-    div.className = 'nw-item'; div.id = 'nw-'+i;
-    div.innerHTML = `<div><div class="nw-name">${item.name}</div></div><div style="display:flex;align-items:center;gap:.5rem"><span class="nw-amt">$${item.amt}</span><div class="nw-btns"><button class="nw-btn ${nwState[i]==='need'?'sel-need':''}" onclick="setNW(${i},'need')">Need</button><button class="nw-btn ${nwState[i]==='want'?'sel-want':''}" onclick="setNW(${i},'want')">Want</button></div></div>`;
+const nwState={};
+function initNWModule(){
+  const list=document.getElementById('nw-list');list.innerHTML='';
+  nwItems.forEach((item,i)=>{
+    nwState[i]=nwState[i]||null;
+    const div=document.createElement('div');div.className='nw-item';div.id='nw-'+i;
+    div.innerHTML=`<div class="nw-name">${item.name}</div><span class="nw-amt">$${item.amt}</span><div class="nw-btns"><button class="nw-btn ${nwState[i]==='need'?'sel-need':''}" onclick="setNW(${i},'need')">Need</button><button class="nw-btn ${nwState[i]==='want'?'sel-want':''}" onclick="setNW(${i},'want')">Want</button></div>`;
     list.appendChild(div);
   });
-  makeChart('nwChart', {
-    type:'doughnut',
-    data:{ labels:['Needs','Wants','Uncategorized'],
-      datasets:[{ data:[0,0,nwItems.reduce((a,b)=>a+b.amt,0)], backgroundColor:['rgba(16,185,129,.8)','rgba(108,99,255,.8)','rgba(30,45,69,.8)'], borderColor:'#1a2235', borderWidth:3, hoverOffset:8 }] },
-    options:{ plugins:{ legend:{ labels:{ color:'#e2e8f0', padding:12 } } }, cutout:'60%' }
-  });
+  makeChart('nwChart',{type:'doughnut',data:{labels:['Needs','Wants','Uncategorized'],datasets:[{data:[0,0,nwItems.reduce((a,b)=>a+b.amt,0)],backgroundColor:['rgba(16,185,129,.8)','rgba(108,99,255,.8)','rgba(30,45,69,.8)'],borderColor:'#1a2235',borderWidth:3,hoverOffset:8}]},options:{plugins:{legend:{labels:{color:'#e2e8f0',padding:10,font:{size:11}}}},cutout:'60%'}});
   updateNWTotals();
 }
-
-function setNW(i, type) {
-  nwState[i] = nwState[i] === type ? null : type;
-  const btns = document.querySelectorAll(`#nw-${i} .nw-btn`);
-  btns[0].className = 'nw-btn' + (nwState[i]==='need'?' sel-need':'');
-  btns[1].className = 'nw-btn' + (nwState[i]==='want'?' sel-want':'');
+function setNW(i,type){
+  nwState[i]=nwState[i]===type?null:type;
+  const btns=document.querySelectorAll(`#nw-${i} .nw-btn`);
+  btns[0].className='nw-btn'+(nwState[i]==='need'?' sel-need':'');
+  btns[1].className='nw-btn'+(nwState[i]==='want'?' sel-want':'');
   updateNWTotals();
 }
-
-function updateNWTotals() {
-  let needs=0, wants=0, uncat=0;
-  nwItems.forEach((item,i) => {
-    if (nwState[i]==='need') needs+=item.amt;
-    else if (nwState[i]==='want') wants+=item.amt;
-    else uncat+=item.amt;
-  });
-  document.getElementById('nw-need-total').textContent = '$'+needs;
-  document.getElementById('nw-want-total').textContent = '$'+wants;
-  if (chartInstances['nwChart']) {
-    chartInstances['nwChart'].data.datasets[0].data = [needs, wants, uncat];
-    chartInstances['nwChart'].update();
-  }
+function updateNWTotals(){
+  let needs=0,wants=0,uncat=0;
+  nwItems.forEach((item,i)=>{if(nwState[i]==='need')needs+=item.amt;else if(nwState[i]==='want')wants+=item.amt;else uncat+=item.amt;});
+  document.getElementById('nw-need-total').textContent='$'+needs;
+  document.getElementById('nw-want-total').textContent='$'+wants;
+  if(chartInstances['nwChart']){chartInstances['nwChart'].data.datasets[0].data=[needs,wants,uncat];chartInstances['nwChart'].update();}
 }
 
-// ══════════════════════════════════════════════
-// INSURANCE
-// ══════════════════════════════════════════════
-function initInsuranceChart() {
-  makeChart('insuranceChart', {
-    type:'bar',
-    data:{ labels:['Health','Auto','Renters','Life (Term)'],
-      datasets:[
-        { label:'Avg Monthly Premium', data:[400,120,15,25], backgroundColor:'rgba(0,212,170,.7)', borderRadius:8 },
-        { label:'Typical Deductible', data:[1500,500,250,0], backgroundColor:'rgba(108,99,255,.5)', borderRadius:8 }
-      ]
-    },
-    options:{ plugins:{ legend:{ labels:{ color:'#e2e8f0' } } }, scales:{ x:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e2d45' } }, y:{ ticks:{ color:'#64748b', callback:v=>'$'+v }, grid:{ color:'#1e2d45' } } } }
-  });
+// ══ INSURANCE ══
+function initInsuranceChart(){
+  makeChart('insuranceChart',{type:'bar',data:{labels:['Health','Auto','Renters','Life (Term)'],datasets:[{label:'Avg Monthly Premium ($)',data:[400,120,15,25],backgroundColor:'rgba(0,212,170,.7)',borderRadius:6},{label:'Typical Deductible ($)',data:[1500,500,250,0],backgroundColor:'rgba(108,99,255,.5)',borderRadius:6}]},options:{plugins:{legend:{labels:{color:'#e2e8f0',font:{size:11}}}},scales:{x:{ticks:{color:'#64748b',font:{size:10}},grid:{color:'#1e2d45'}},y:{ticks:{color:'#64748b',callback:v=>'$'+v,font:{size:10}},grid:{color:'#1e2d45'}}}}});
 }
 
-// ══════════════════════════════════════════════
-// DEBT
-// ══════════════════════════════════════════════
-function updateDTI() {
-  const debt   = parseFloat(document.getElementById('dti-debt').value)||0;
-  const income = parseFloat(document.getElementById('dti-income').value)||0;
-  if (!income) return;
-  const dti = (debt/income*100).toFixed(1);
-  document.getElementById('dti-result').textContent = dti+'%';
-  let msg, color;
-  if (dti < 20) { msg = '✅ Excellent — very manageable debt load'; color = 'var(--success)'; }
-  else if (dti < 36) { msg = '👍 Good — within healthy range'; color = 'var(--accent)'; }
-  else if (dti < 43) { msg = '⚠️ Caution — lenders consider this risky'; color = 'var(--accent3)'; }
-  else { msg = '🚨 High — reduce debt before taking on more'; color = 'var(--danger)'; }
-  document.getElementById('dti-msg').textContent = msg;
-  document.getElementById('dti-msg').style.color = color;
+// ══ DEBT ══
+function updateDTI(){
+  const debt=parseFloat(document.getElementById('dti-debt').value)||0,income=parseFloat(document.getElementById('dti-income').value)||0;
+  if(!income)return;
+  const dti=(debt/income*100).toFixed(1);
+  document.getElementById('dti-result').textContent=dti+'%';
+  const[msg,color]=dti<20?['✅ Excellent — very manageable','var(--success)']:dti<36?['👍 Good — within healthy range','var(--accent)']:dti<43?['⚠️ Caution — lenders consider risky','var(--accent3)']:['🚨 High — reduce debt before borrowing more','var(--danger)'];
+  const el=document.getElementById('dti-msg');el.textContent=msg;el.style.color=color;
+}
+function initDebtChart(){
+  const minPmt=75,aggPmt=300,rate=25/100/12;
+  const minBal=[],aggBal=[],labels=[];let m1=3000,m2=3000;
+  for(let i=0;i<=60;i++){labels.push('Mo '+i);minBal.push(Math.max(0,Math.round(m1)));aggBal.push(Math.max(0,Math.round(m2)));m1=m1>0?(m1*(1+rate))-minPmt:0;m2=m2>0?(m2*(1+rate))-aggPmt:0;}
+  makeChart('debtChart',{type:'line',data:{labels,datasets:[{label:'Min Payments ($75/mo)',data:minBal,borderColor:'#ef4444',borderWidth:2.5,pointRadius:0,tension:.4,fill:false},{label:'Aggressive ($300/mo)',data:aggBal,borderColor:'#00d4aa',borderWidth:2.5,pointRadius:0,tension:.4,fill:false}]},options:{plugins:{legend:{labels:{color:'#e2e8f0',font:{size:11}}}},scales:{x:{ticks:{color:'#64748b',maxTicksLimit:10,font:{size:10}},grid:{color:'#1e2d45'}},y:{ticks:{color:'#64748b',callback:v=>'$'+v,font:{size:10}},grid:{color:'#1e2d45'}}}}});
 }
 
-function initDebtChart() {
-  // Simulate minimum payment vs aggressive payoff on $3000 at 25% APR
-  const minPmt = 75, aggPmt = 300, rate = 25/100/12;
-  const minBal=[], aggBal=[], labels=[];
-  let m1=3000, m2=3000;
-  for (let i=0; i<=60; i++) {
-    labels.push('Mo '+i);
-    minBal.push(Math.max(0,Math.round(m1)));
-    aggBal.push(Math.max(0,Math.round(m2)));
-    m1 = m1>0 ? (m1*(1+rate))-minPmt : 0;
-    m2 = m2>0 ? (m2*(1+rate))-aggPmt : 0;
-  }
-  makeChart('debtChart', {
-    type:'line',
-    data:{ labels, datasets:[
-      { label:'Minimum Payments ($75/mo)', data:minBal, borderColor:'#ef4444', borderWidth:2.5, pointRadius:0, tension:.4, fill:false },
-      { label:'Aggressive ($300/mo)', data:aggBal, borderColor:'#00d4aa', borderWidth:2.5, pointRadius:0, tension:.4, fill:false }
-    ]},
-    options:{ plugins:{ legend:{ labels:{ color:'#e2e8f0' } } }, scales:{ x:{ ticks:{ color:'#64748b', maxTicksLimit:12 }, grid:{ color:'#1e2d45' } }, y:{ ticks:{ color:'#64748b', callback:v=>'$'+v }, grid:{ color:'#1e2d45' } } } }
-  });
+// ══ GOALS ══
+function updateGoal(){
+  const target=parseFloat(document.getElementById('goal-target').value)||0,monthly=parseFloat(document.getElementById('goal-monthly').value)||0;
+  if(!target||!monthly)return;
+  const months=Math.ceil(target/monthly),yrs=Math.floor(months/12),mos=months%12;
+  document.getElementById('goal-months').textContent=months+' months';
+  document.getElementById('goal-sub').textContent=yrs>0?`${yrs} yr${yrs>1?'s':''} ${mos>0?'and '+mos+' mo':''}`:`About ${months} months to reach your goal`;
 }
 
-// ══════════════════════════════════════════════
-// GOALS
-// ══════════════════════════════════════════════
-function updateGoal() {
-  const target  = parseFloat(document.getElementById('goal-target').value)||0;
-  const monthly = parseFloat(document.getElementById('goal-monthly').value)||0;
-  if (!target||!monthly) return;
-  const months = Math.ceil(target/monthly);
-  const yrs = Math.floor(months/12), mos = months%12;
-  document.getElementById('goal-months').textContent = months + ' months';
-  document.getElementById('goal-sub').textContent = yrs>0?`${yrs} yr${yrs>1?'s':''} ${mos>0?'and '+mos+' mo':''}` : `About ${months} months to reach your goal`;
+// ══ RENTING ══
+function updateRent(){
+  const r=id=>parseFloat(document.getElementById(id).value)||0;
+  const rent=r('r-rent'),utils=r('r-utils'),net=r('r-net'),food=r('r-food'),ins=r('r-ins'),trans=r('r-trans');
+  const total=rent+utils+net+food+ins+trans;
+  document.getElementById('rent-total').textContent='$'+total.toLocaleString();
+  document.getElementById('rent-income-needed').textContent=total>0?`Need ~$${Math.round(total/.3).toLocaleString()}/mo gross (30% rule)`:'';
+  if(chartInstances['rentChart']){chartInstances['rentChart'].data.datasets[0].data=[rent,utils,net,food,ins,trans];chartInstances['rentChart'].update();}
+}
+function initRentChart(){
+  makeChart('rentChart',{type:'bar',data:{labels:['Rent','Utilities','Internet','Groceries','Insurance','Transit'],datasets:[{data:[0,0,0,0,0,0],backgroundColor:['rgba(0,212,170,.8)','rgba(108,99,255,.7)','rgba(245,158,11,.7)','rgba(16,185,129,.7)','rgba(239,68,68,.6)','rgba(99,179,237,.7)'],borderRadius:7}]},options:{plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#64748b',font:{size:9}},grid:{color:'#1e2d45'}},y:{ticks:{color:'#64748b',callback:v=>'$'+v,font:{size:10}},grid:{color:'#1e2d45'}}}}});
 }
 
-// ══════════════════════════════════════════════
-// RENTING
-// ══════════════════════════════════════════════
-function updateRent() {
-  const r = v => parseFloat(document.getElementById(v).value)||0;
-  const rent=r('r-rent'), utils=r('r-utils'), net=r('r-net'), food=r('r-food'), ins=r('r-ins'), trans=r('r-trans');
-  const total = rent+utils+net+food+ins+trans;
-  document.getElementById('rent-total').textContent = '$'+total.toLocaleString();
-  const incNeeded = (total/0.3).toFixed(0);
-  document.getElementById('rent-income-needed').textContent = total>0?`You need ~$${Number(incNeeded).toLocaleString()}/mo gross income (30% rule)`:'';
-  if (chartInstances['rentChart']) {
-    chartInstances['rentChart'].data.datasets[0].data = [rent,utils,net,food,ins,trans];
-    chartInstances['rentChart'].update();
-  }
-}
-
-function initRentChart() {
-  makeChart('rentChart', {
-    type:'bar',
-    data:{ labels:['Rent','Utilities','Internet','Groceries','Renters Ins.','Transit'],
-      datasets:[{ data:[0,0,0,0,0,0], backgroundColor:['rgba(0,212,170,.8)','rgba(108,99,255,.7)','rgba(245,158,11,.7)','rgba(16,185,129,.7)','rgba(239,68,68,.6)','rgba(99,179,237,.7)'], borderRadius:8 }] },
-    options:{ plugins:{ legend:{ display:false } }, scales:{ x:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e2d45' } }, y:{ ticks:{ color:'#64748b', callback:v=>'$'+v }, grid:{ color:'#1e2d45' } } } }
-  });
-}
-
-// ══════════════════════════════════════════════
-// IDENTITY THEFT CHECKLIST
-// ══════════════════════════════════════════════
-const checklistItems = [
-  { title: 'Use a unique password for every account', detail: 'Use a password manager like Bitwarden (free) to generate and store them.' },
-  { title: 'Enable 2-factor authentication (2FA)', detail: 'Use an authenticator app (Google Authenticator, Authy) — not SMS when possible.' },
-  { title: 'Check your credit report annually', detail: 'Free at AnnualCreditReport.com — look for accounts you didn\'t open.' },
-  { title: 'Never share SSN unless required by law', detail: 'Employers and banks need it. Random websites and strangers don\'t.' },
-  { title: 'Freeze your credit proactively', detail: 'Free at Equifax, Experian, TransUnion. Prevents new accounts in your name.' },
-  { title: 'Use HTTPS websites only for sensitive data', detail: 'Look for the lock icon in the browser bar before entering payment info.' },
-  { title: 'Set up bank transaction alerts', detail: 'Get texted for every transaction — you\'ll catch fraud in minutes, not months.' },
-  { title: 'Shred documents with personal info', detail: 'Bank statements, medical forms, pre-approved credit cards — never just trash them.' },
+// ══ IDENTITY THEFT CHECKLIST ══
+const checkItems=[
+  {title:'Unique password for every account',detail:'Use Bitwarden (free) to manage them.'},
+  {title:'Enable 2FA with an authenticator app',detail:'Google Authenticator or Authy — not SMS.'},
+  {title:'Check credit report annually',detail:'Free at AnnualCreditReport.com.'},
+  {title:'Never share SSN unless required by law',detail:'Employers and banks need it. No one else does.'},
+  {title:'Freeze your credit proactively',detail:'Free at all 3 bureaus. Prevents new accounts in your name.'},
+  {title:'Only use HTTPS for sensitive data',detail:'Look for the lock icon before entering payment info.'},
+  {title:'Set up bank transaction alerts',detail:'Get texted for every transaction — catch fraud instantly.'},
+  {title:'Shred documents with personal info',detail:'Bank statements, medical forms — never just trash them.'},
 ];
-const checkState = {};
-
-function initIDChecklist() {
-  const list = document.getElementById('id-checklist');
-  if (!list || list.children.length > 0) return;
-  checklistItems.forEach((item, i) => {
-    checkState[i] = false;
-    const div = document.createElement('div');
-    div.className = 'check-item'; div.id = 'ci-'+i;
-    div.onclick = () => toggleCheck(i);
-    div.innerHTML = `<div class="check-box" id="cb-${i}"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4l3.5 3.5L11 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-label"><strong>${item.title}</strong><span>${item.detail}</span></div>`;
+const checkState={};
+function initIDChecklist(){
+  const list=document.getElementById('id-checklist');
+  if(!list||list.children.length>0)return;
+  checkItems.forEach((item,i)=>{
+    checkState[i]=false;
+    const div=document.createElement('div');div.className='check-item';div.id='ci-'+i;div.onclick=()=>toggleCheck(i);
+    div.innerHTML=`<div class="check-box" id="cb-${i}"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4l3.5 3.5L11 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-label"><strong>${item.title}</strong><span>${item.detail}</span></div>`;
     list.appendChild(div);
   });
 }
-
-function toggleCheck(i) {
-  checkState[i] = !checkState[i];
-  const item = document.getElementById('ci-'+i);
-  item.classList.toggle('done', checkState[i]);
-  const done = Object.values(checkState).filter(Boolean).length;
-  document.getElementById('check-fill').style.width = (done/checklistItems.length*100)+'%';
+function toggleCheck(i){
+  checkState[i]=!checkState[i];
+  document.getElementById('ci-'+i).classList.toggle('done',checkState[i]);
+  const done=Object.values(checkState).filter(Boolean).length;
+  document.getElementById('check-fill').style.width=(done/checkItems.length*100)+'%';
 }
 
-// ══════════════════════════════════════════════
-// QUIZ
-// ══════════════════════════════════════════════
-const questions = [
-  { q:"The 50/30/20 rule says 20% of your income goes to:", opts:["Entertainment","Housing","Savings and debt payoff","Food"], a:2, exp:"The 20% slice is for savings and debt payoff. 50% covers needs (rent, food) and 30% goes to wants." },
-  { q:"Starting to invest $200/month at 16 vs 26 (7% return) gives you roughly how much more at age 65?", opts:["~$10,000 more","~$50,000 more","~$200,000 more","No difference"], a:2, exp:"Starting just 10 years earlier can result in ~$200,000 more at retirement due to compound interest." },
-  { q:"What is the biggest factor in your credit score?", opts:["Number of cards","Payment history","Length of history","Your income"], a:1, exp:"Payment history is 35% of your FICO score — the single largest factor. Always pay on time." },
-  { q:"You earn $50,000/year and you're 'in the 22% bracket.' This means:", opts:["You pay 22% on all $50,000","You pay 22% only on income above $47,150","You owe $22,000 in taxes","A flat 22% rate"], a:1, exp:"Tax brackets are marginal — you only pay 22% on income within that bracket, not on your full income." },
-  { q:"FDIC insurance protects your bank deposits up to:", opts:["$50,000","$100,000","$250,000","$1,000,000"], a:2, exp:"FDIC insures up to $250,000 per depositor per bank. Your money is safe even if the bank fails." },
-  { q:"Social Security and Medicare taxes together are called:", opts:["FAFSA","FICA","FDIC","W-4"], a:1, exp:"FICA (Federal Insurance Contributions Act) = 6.2% Social Security + 1.45% Medicare = 7.65% of every paycheck." },
-  { q:"Which of these is most clearly a NEED?", opts:["Netflix subscription","Dining out","Rent and utilities","Gaming console"], a:2, exp:"Shelter and utilities are needs — they're required for basic living. Entertainment and dining out are wants." },
-  { q:"A $500 deductible on your insurance means:", opts:["You pay $500/month in premiums","You pay the first $500 of any claim before insurance covers the rest","Insurance covers the first $500","You can't be charged more than $500"], a:1, exp:"The deductible is what YOU pay out-of-pocket before insurance kicks in. Higher deductible = lower monthly premium." },
-  { q:"A debt-to-income ratio above 43% means:", opts:["You qualify for better loan rates","Lenders may consider you high-risk","You have excellent credit","You should invest more"], a:1, exp:"Most lenders won't approve mortgages above 43% DTI. Below 36% is considered healthy." },
-  { q:"What does SMART stand for in financial goal setting?", opts:["Save More And Reduce Taxes","Specific, Measurable, Achievable, Relevant, Time-bound","Standard Money Allocation Reference Table","Smart Monetary Asset Return Tracker"], a:1, exp:"SMART goals are Specific, Measurable, Achievable, Relevant, and Time-bound — the gold standard for goal planning." },
-  { q:"Beyond rent, which of these costs do most people forget when budgeting for an apartment?", opts:["Their salary","Renters insurance, utilities, and internet","The address","Moving costs only"], a:1, exp:"Renters insurance (~$15/mo), utilities ($80+), and internet ($50+) can add $150–200/month on top of rent." },
-  { q:"You get an email from 'your bank' asking for your SSN to verify your account. You should:", opts:["Reply with your SSN immediately","Click the link and log in","Delete it and call your bank directly","Forward it to friends"], a:2, exp:"This is a phishing scam. Real banks never ask for your SSN via email. Call your bank's official number directly." },
-  { q:"Your credit card limit is $1,000. For the best score impact, keep your balance below:", opts:["$500","$300","$750","$900"], a:1, exp:"Keep credit utilization under 30%. On a $1,000 limit, that's $300. Lower is even better for your score." },
-  { q:"If you earn $15/hour and work 80 hours (biweekly), roughly what is deducted for FICA alone?", opts:["$0","~$92","~$250","~$400"], a:1, exp:"Gross pay = $1,200. FICA = 7.65% × $1,200 = ~$92. This goes to Social Security and Medicare." },
-  { q:"You want to save $900 for a laptop and can save $150/month. How long will it take?", opts:["3 months","6 months","9 months","12 months"], a:1, exp:"$900 ÷ $150/month = 6 months. Simple goal timeline math — the foundation of financial planning." },
-  { q:"What is renters insurance primarily for?", opts:["Covering the building you live in","Covering YOUR belongings inside the apartment","Paying your rent if you lose your job","Replacing a lost security deposit"], a:1, exp:"Your landlord's insurance covers the building. Renters insurance (~$15/mo) covers YOUR stuff — furniture, electronics, clothes." },
-  { q:"Which type of debt is generally considered 'good debt'?", opts:["Maxed-out credit cards","A payday loan","Student loans for in-demand careers","Buy-now-pay-later for clothes"], a:2, exp:"Student loans invest in your earning potential. Good debt builds value; bad debt (high APR consumer debt) drains it." },
-  { q:"What is the standard deduction for a single filer in 2024?", opts:["$6,000","$10,000","$14,600","$20,000"], a:2, exp:"The 2024 standard deduction is $14,600. This means the first $14,600 of your income isn't taxed at all!" },
-  { q:"You can check your credit report for free at:", opts:["FICO.com (costs $29)","AnnualCreditReport.com","CreditKarma only","You have to pay a bank"], a:1, exp:"AnnualCreditReport.com is the only federally authorized free source. You can check all 3 bureaus weekly for free now." },
-  { q:"The best first step to build credit at 18 is:", opts:["Apply for 5 credit cards at once","Get a secured credit card with a small deposit","Take out a large personal loan","Avoid credit until age 21"], a:1, exp:"A secured card (backed by a $200–500 deposit) is the safest way to start building real credit history at 18." },
+// ══ QUIZ ══
+const questions=[
+  {q:"The 50/30/20 rule says 20% of your income goes to:",opts:["Entertainment","Housing","Savings and debt payoff","Food"],a:2,exp:"The 20% slice is for savings and debt payoff. 50% covers needs, 30% goes to wants."},
+  {q:"Starting to invest $200/month at 16 vs 26 (7% return) gives you roughly how much more at age 65?",opts:["~$10,000 more","~$50,000 more","~$200,000 more","No difference"],a:2,exp:"Starting 10 years earlier can mean ~$200,000 more at retirement due to compound interest."},
+  {q:"What is the biggest factor in your credit score?",opts:["Number of cards","Payment history","Length of history","Your income"],a:1,exp:"Payment history is 35% of your FICO score. Always pay on time."},
+  {q:"You earn $50,000/year and you're 'in the 22% bracket.' This means:",opts:["You pay 22% on all $50,000","You pay 22% only on income above $47,150","You owe $22,000","A flat 22% rate"],a:1,exp:"Tax brackets are marginal — you only pay 22% on income within that bracket, not your full income."},
+  {q:"FDIC insurance protects your bank deposits up to:",opts:["$50,000","$100,000","$250,000","$1,000,000"],a:2,exp:"FDIC insures up to $250,000 per depositor per bank. Your money is safe even if the bank fails."},
+  {q:"Social Security and Medicare taxes together are called:",opts:["FAFSA","FICA","FDIC","W-4"],a:1,exp:"FICA = 6.2% Social Security + 1.45% Medicare = 7.65% of every paycheck."},
+  {q:"Which of these is most clearly a NEED?",opts:["Netflix","Dining out","Rent and utilities","Gaming console"],a:2,exp:"Shelter and utilities are needs — required for basic living. Entertainment is a want."},
+  {q:"A $500 deductible on your insurance means:",opts:["You pay $500/month in premiums","You pay the first $500 of any claim","Insurance covers the first $500","You can't be charged more than $500"],a:1,exp:"The deductible is what YOU pay out-of-pocket before insurance kicks in."},
+  {q:"A debt-to-income ratio above 43% means:",opts:["You qualify for better rates","Lenders may consider you high-risk","You have excellent credit","You should invest more"],a:1,exp:"Most lenders won't approve mortgages above 43% DTI. Below 36% is considered healthy."},
+  {q:"What does SMART stand for in financial goal setting?",opts:["Save More And Reduce Taxes","Specific, Measurable, Achievable, Relevant, Time-bound","Standard Money Allocation Reference Table","Smart Monetary Asset Return Tracker"],a:1,exp:"SMART = Specific, Measurable, Achievable, Relevant, Time-bound — the gold standard for goal planning."},
+  {q:"Beyond rent, which costs do most people forget when budgeting for an apartment?",opts:["Their salary","Renters insurance, utilities, and internet","The address","Moving costs only"],a:1,exp:"Renters insurance (~$15), utilities ($80+), and internet ($50+) add $150–200/month on top of rent."},
+  {q:"You get a text from 'your bank' asking for your SSN. You should:",opts:["Reply with your SSN","Click the link","Delete it and call your bank directly","Forward it to friends"],a:2,exp:"This is a phishing scam. Real banks never ask for your SSN via text. Call your bank's official number."},
+  {q:"Your credit card limit is $1,000. For the best score, keep your balance below:",opts:["$500","$300","$750","$900"],a:1,exp:"Keep credit utilization under 30%. On a $1,000 limit, that's $300. Lower is even better."},
+  {q:"If you earn $15/hour and work 80 hours, roughly what is deducted for FICA alone?",opts:["$0","~$92","~$250","~$400"],a:1,exp:"Gross = $1,200. FICA = 7.65% × $1,200 = ~$92. This goes to Social Security and Medicare."},
+  {q:"You want to save $900 and can save $150/month. How long will it take?",opts:["3 months","6 months","9 months","12 months"],a:1,exp:"$900 ÷ $150 = 6 months. Simple goal timeline math — the foundation of financial planning."},
+  {q:"What is renters insurance primarily for?",opts:["Covering the building","Covering YOUR belongings","Paying rent if you lose your job","Replacing a security deposit"],a:1,exp:"Your landlord's insurance covers the building. Renters insurance (~$15/mo) covers YOUR stuff."},
+  {q:"Which type of debt is generally 'good debt'?",opts:["Maxed credit cards","A payday loan","Student loans for in-demand careers","Buy-now-pay-later for clothes"],a:2,exp:"Student loans invest in your earning potential. Good debt builds value; bad debt drains it."},
+  {q:"The 2024 standard deduction for a single filer is:",opts:["$6,000","$10,000","$14,600","$20,000"],a:2,exp:"The 2024 standard deduction is $14,600 — meaning the first $14,600 of income isn't taxed at all!"},
+  {q:"You can check your free credit report at:",opts:["FICO.com ($29)","AnnualCreditReport.com","CreditKarma only","You have to pay"],a:1,exp:"AnnualCreditReport.com is the only federally authorized free source — all 3 bureaus, weekly for free."},
+  {q:"The best first step to build credit at 18 is:",opts:["Apply for 5 cards at once","Get a secured credit card","Take out a large loan","Avoid credit until 21"],a:1,exp:"A secured card (backed by a $200–500 deposit) is the safest way to start building real credit history at 18."},
 ];
-
-let qIndex=0, score=0, answered=false;
-
-function renderQuestion() {
-  const q = questions[qIndex];
-  document.getElementById('q-counter').textContent   = `Question ${qIndex+1} of ${questions.length}`;
-  document.getElementById('q-progress').style.width  = ((qIndex+1)/questions.length*100)+'%';
-  document.getElementById('q-score-live').textContent = `Score: ${score}`;
-  document.getElementById('q-text').textContent      = q.q;
-  document.getElementById('q-feedback').style.display = 'none';
-  document.getElementById('q-next').style.display    = 'none';
-  answered = false;
-  const opts = document.getElementById('q-options');
-  opts.innerHTML = '';
-  q.opts.forEach((o,i) => {
-    const btn = document.createElement('button');
-    btn.className = 'quiz-opt'; btn.textContent = o;
-    btn.onclick = () => answer(i);
-    opts.appendChild(btn);
-  });
+let qIndex=0,score=0,answered=false;
+function renderQuestion(){
+  const q=questions[qIndex];
+  document.getElementById('q-counter').textContent=(qIndex+1)+' of '+questions.length;
+  document.getElementById('q-progress').style.width=((qIndex+1)/questions.length*100)+'%';
+  document.getElementById('q-score-live').textContent='Score: '+score;
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('q-feedback').style.display='none';
+  document.getElementById('q-next').style.display='none';
+  answered=false;
+  const opts=document.getElementById('q-options');opts.innerHTML='';
+  q.opts.forEach((o,i)=>{const btn=document.createElement('button');btn.className='quiz-opt';btn.textContent=o;btn.onclick=()=>answer(i);opts.appendChild(btn);});
 }
-
-function answer(i) {
-  if (answered) return;
-  answered = true;
-  const q = questions[qIndex];
-  document.querySelectorAll('.quiz-opt').forEach((b,j) => {
-    b.style.pointerEvents = 'none';
-    if (j===q.a) b.classList.add('correct');
-    else if (j===i) b.classList.add('wrong');
-  });
-  const fb = document.getElementById('q-feedback');
-  if (i===q.a) { score++; fb.className='quiz-feedback correct-fb'; fb.textContent='✅ Correct! '+q.exp; }
-  else { fb.className='quiz-feedback wrong-fb'; fb.textContent='❌ Not quite. '+q.exp; }
-  fb.style.display = 'block';
-  document.getElementById('q-next').style.display = 'inline-block';
+function answer(i){
+  if(answered)return;answered=true;
+  const q=questions[qIndex];
+  document.querySelectorAll('.quiz-opt').forEach((b,j)=>{b.style.pointerEvents='none';if(j===q.a)b.classList.add('correct');else if(j===i)b.classList.add('wrong');});
+  const fb=document.getElementById('q-feedback');
+  if(i===q.a){score++;fb.className='quiz-feedback correct-fb';fb.textContent='✅ Correct! '+q.exp;}
+  else{fb.className='quiz-feedback wrong-fb';fb.textContent='❌ Not quite. '+q.exp;}
+  fb.style.display='block';document.getElementById('q-next').style.display='block';
 }
-
-function nextQuestion() {
+function nextQuestion(){
   qIndex++;
-  if (qIndex >= questions.length) {
-    document.getElementById('quiz-container').style.display = 'none';
-    document.getElementById('quiz-result').style.display   = 'block';
-    document.getElementById('final-score').textContent = score+'/'+questions.length;
-    const pct = score/questions.length;
-    document.getElementById('final-msg').textContent =
-      pct>=.9 ? "🏆 Exceptional! You're already ahead of most adults in financial knowledge." :
-      pct>=.7 ? "👏 Great work! Revisit the modules you missed and you'll be a pro." :
-      pct>=.5 ? "📚 Good start! Dive back into the modules and try again." :
-                "💡 Keep going! Every expert started from zero. Review the lessons and retry.";
-  } else renderQuestion();
+  if(qIndex>=questions.length){
+    document.getElementById('quiz-container').style.display='none';
+    document.getElementById('quiz-result').style.display='block';
+    document.getElementById('final-score').textContent=score+'/'+questions.length;
+    const pct=score/questions.length;
+    document.getElementById('final-msg').textContent=pct>=.9?"🏆 Exceptional! You're ahead of most adults in financial knowledge.":pct>=.7?"👏 Great work! Revisit the modules you missed.":pct>=.5?"📚 Good start! Dive back into the modules and retry.":"💡 Keep going! Every expert started from zero.";
+  }else renderQuestion();
 }
-
-function restartQuiz() {
-  qIndex=0; score=0;
-  document.getElementById('quiz-result').style.display   = 'none';
-  document.getElementById('quiz-container').style.display = 'block';
+function restartQuiz(){
+  qIndex=0;score=0;
+  document.getElementById('quiz-result').style.display='none';
+  document.getElementById('quiz-container').style.display='block';
   renderQuestion();
 }
 
-// ══════════════════════════════════════════════
-// SCROLL REVEAL
-// ══════════════════════════════════════════════
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold:.1 });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+// ══ SCROLL REVEAL ══
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
-// ══════════════════════════════════════════════
-// INIT
-// ══════════════════════════════════════════════
+// ══ INIT ══
 renderQuestion();
 initIDChecklist();
 </script>
